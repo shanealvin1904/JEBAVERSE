@@ -1,0 +1,324 @@
+/* The same cinema journal, from the front door to a finished review. */
+/* Account content and profile art direction remain owned by each member. */
+body.noir-edition.onboarding #loginScene{opacity:.5;filter:none}
+body.noir-edition.onboarding .shade{background:linear-gradient(90deg,#08080891,#080808e8 76%),linear-gradient(0deg,#080808ee,transparent 80%)}
+body.noir-edition.onboarding>#onboarding{width:calc(100% - 2 * var(--type-gutter,40px));max-width:1280px;margin:26px auto 55px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;text-align:left}
+body.noir-edition.onboarding .onboarding-steps{justify-content:flex-end;gap:16px;margin:0 0 33px}
+body.noir-edition.onboarding .onboarding-steps span{font:.75rem/1.5 var(--type-body);letter-spacing:.035em;color:#888883;text-transform:none}
+body.noir-edition.onboarding .onboarding-steps span.active{color:#f4f4f0}
+body.noir-edition.onboarding .onboarding-steps i{background:#ffffff2b}
+body.noir-edition.onboarding .welcome-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(350px,.88fr);gap:clamp(40px,7vw,110px);align-items:start}
+body.noir-edition.onboarding .welcome-story{padding:24px 0 0;min-width:0;text-align:left}
+body.noir-edition.onboarding .welcome-story .eyebrow{justify-content:flex-start;font:.75rem/1.5 var(--type-body);letter-spacing:.09em;color:#b9b9b1;text-transform:uppercase}
+body.noir-edition.onboarding .welcome-story h1{font:400 clamp(3.5rem,6.8vw,6.7rem)/.99 var(--type-display);letter-spacing:-.012em;text-transform:uppercase;margin:30px 0 28px;max-width:100%}
+body.noir-edition.onboarding .welcome-story h1 em{font:italic 400 .96em/1.05 Georgia,'Times New Roman',serif;letter-spacing:-.055em;text-transform:none;color:#f4f4f0}
+body.noir-edition.onboarding .welcome-story>p{font:1.125rem/1.8 Georgia,'Times New Roman',serif;max-width:34ch;color:#c2c2bb;margin:0}
+body.noir-edition.onboarding .welcome-features{display:flex;flex-direction:column;align-items:flex-start;gap:10px;font:.875rem/1.65 var(--type-body);margin:32px 0 0;color:#b8b8b1}
+body.noir-edition.onboarding .welcome-features>span{display:block;background:none;border:0;padding:0;margin:0}
+body.noir-edition.onboarding .welcome-features>span::before{content:'—';display:inline-block;margin-right:12px;color:#f4f4f0}
+body.noir-edition.onboarding .login-character-orbit{position:static;display:flex;align-items:center;justify-content:flex-start;gap:0;width:auto;height:auto;max-width:100%;margin:30px 0 0;scale:1;transform:none;overflow:visible}
+body.noir-edition.onboarding .login-character-orbit>img{position:static;width:48px;height:48px;flex:none;object-fit:cover;border:2px solid #181818;border-radius:50%;margin-left:-9px;animation:none;transform:none;box-shadow:0 5px 17px #0005;transition:transform .3s}
+body.noir-edition.onboarding .login-character-orbit>img:first-of-type{margin-left:0}
+body.noir-edition.onboarding .login-character-orbit>span{position:static;display:block;margin-left:17px;font:.875rem/1.6 var(--type-body);letter-spacing:0;text-transform:none;color:#bdbdb5}
+body.noir-edition.onboarding .login-character-orbit>span b{font-weight:400;color:inherit}
+body.noir-edition.onboarding .login-orbit-ring{display:none}
+/* A paper form gives the account step a clear, familiar visual boundary. */
+body.noir-edition.onboarding .auth-panel{min-width:0;max-width:none;width:100%;padding:32px;background:#f4f4f0;color:#151515;border:1px solid #ffffff6b;border-radius:4px;box-shadow:0 25px 70px #0004;backdrop-filter:none;text-align:left;animation:noirPanelArrive .55s cubic-bezier(.22,1,.36,1) backwards}
+body.noir-edition.onboarding .auth-panel::before{display:none}
+body.noir-edition.onboarding .auth-panel .auth-tabs{display:flex;justify-content:flex-start;gap:25px;border:0;border-bottom:1px solid #11111129;background:none;padding:0;margin:0 0 30px;border-radius:0}
+body.noir-edition.onboarding .auth-panel .auth-tabs button{flex:0 1 auto;color:#72726b;background:none;border:0;border-radius:0;box-shadow:none;padding:0 0 12px;font:.875rem/1.5 var(--type-body)}
+body.noir-edition.onboarding .auth-panel .auth-tabs button[aria-pressed=true]{color:#111;box-shadow:inset 0 -2px #111;background:none}
+body.noir-edition.onboarding .auth-panel .auth-eyebrow{display:none}
+body.noir-edition.onboarding .auth-panel h2{font:400 2.75rem/1.08 var(--type-display);letter-spacing:-.01em;text-transform:none;color:#111;margin:0 0 27px}
+body.noir-edition.onboarding .auth-panel p{color:#62625c;font-size:1rem;line-height:1.7}
+body.noir-edition.onboarding .auth-panel form label{display:block;margin:19px 0 8px;font:.875rem/1.5 var(--type-body);letter-spacing:0;color:#33332f}
+body.noir-edition.onboarding .auth-panel form input:not([type=checkbox]){width:100%;min-width:0;font:1rem/1.5 var(--type-body);padding:12px 13px;border:1px solid #17171735;border-radius:3px;background:#fff;color:#151515;box-shadow:none}
+body.noir-edition.onboarding .auth-panel form input::placeholder{color:#8a8a82}
+body.noir-edition.onboarding .auth-panel form input:focus-visible{outline:2px solid #111;outline-offset:2px}
+body.noir-edition.onboarding .auth-panel .password-wrap input{padding-right:70px!important}
+body.noir-edition.onboarding .auth-panel .password-toggle{font:.875rem/1.4 var(--type-body);background:none;color:#42423d;border:0}
+body.noir-edition.onboarding .auth-panel .password-hint,body.noir-edition.onboarding .auth-panel .auth-form-note,body.noir-edition.onboarding .auth-panel .legacy-signin p{font-size:.875rem!important;line-height:1.65!important;color:#62625c!important}
+body.noir-edition.onboarding .auth-panel .password-meter{height:2px;background:#11111118;margin-top:10px}
+body.noir-edition.onboarding .auth-panel .password-meter i{background:#222}
+body.noir-edition.onboarding .auth-panel .auth-continue,body.noir-edition.onboarding .auth-panel>.continue,body.noir-edition.onboarding .auth-panel form>.continue{width:100%;min-width:0;background:#131313;color:#f4f4f0;border:1px solid #131313;border-radius:3px;font:500 1rem/1.5 var(--type-body);padding:13px 18px;margin-top:25px;box-shadow:none}
+body.noir-edition.onboarding .auth-panel{color-scheme:light}
+body.noir-edition.onboarding .auth-panel .auth-continue{font-size:1rem!important}
+body.noir-edition.onboarding .auth-panel .auth-continue:hover,body.noir-edition.onboarding .auth-panel>.continue:hover{background:#333;color:#fff;transform:translateY(-1px)}
+body.noir-edition.onboarding .auth-panel .auth-secondary{margin-top:17px;gap:15px;flex-wrap:wrap}
+body.noir-edition.onboarding .auth-panel .auth-secondary button{font-size:.875rem;color:#42423d;padding:3px 0;background:none;border:0}
+body.noir-edition.onboarding .auth-panel .legacy-signin{border-top:1px solid #11111125;margin-top:23px;padding-top:21px}
+body.noir-edition.onboarding .auth-panel .legacy-signin button{font-size:.875rem;width:100%;border:1px solid #11111140;border-radius:3px;color:#282824;background:none;padding:10px 12px}
+body.noir-edition.onboarding .auth-panel .current-session{background:#11111106;border:1px solid #11111120;border-radius:3px;color:#4e4e48;font-size:.875rem;padding:13px}
+body.noir-edition.onboarding .auth-panel .current-session button{font-size:.875rem;color:#222;background:#fff;border:1px solid #1111112b;border-radius:3px;padding:7px 10px}
+body.noir-edition.onboarding .auth-panel .form-error{font-size:.875rem;color:#9c283a;line-height:1.6}
+body.noir-edition.onboarding .auth-panel.security-step{width:min(100%,620px);margin-inline:auto}
+body.noir-edition.onboarding .auth-panel .recovery-code{background:#e5e5df;color:#161616;border:1px solid #1111112b;border-radius:3px;padding:17px;font:1rem/1.8 ui-monospace,SFMono-Regular,monospace}
+body.noir-edition.onboarding .auth-panel .recovery-actions button,body.noir-edition.onboarding .auth-panel .back-account{font-size:.875rem;background:none;color:#333;border-color:#11111135;border-radius:3px}
+body.noir-edition.onboarding .auth-panel .saved-code-check{font:.875rem/1.6 var(--type-body);color:#42423b}
+body.noir-edition.onboarding .auth-panel .saved-code-check input{accent-color:#111;width:17px;height:17px;margin-right:9px}
+body.noir-edition.onboarding .auth-panel .pin-device-icon{color:#161616}
+body.noir-edition.onboarding .auth-panel .pin-greeting{color:#3c3c35}
+/* Characters keep their own colors inside the monochrome frame. */
+body.noir-edition.onboarding .character-intro{max-width:1050px;margin:0 0 35px;text-align:left}
+body.noir-edition.onboarding .character-intro .eyebrow{justify-content:flex-start;font-size:.75rem;letter-spacing:.1em;color:#a7a79f}
+body.noir-edition.onboarding .character-intro h1{font:400 clamp(3.1rem,6.8vw,6.3rem)/1.02 var(--type-display);letter-spacing:-.012em;text-transform:uppercase;color:#f4f4f0;margin:22px 0}
+body.noir-edition.onboarding .character-intro h1 em{font:italic 400 1em/1.1 Georgia,'Times New Roman',serif;letter-spacing:-.05em;text-transform:none;color:#f4f4f0}
+body.noir-edition.onboarding .character-intro .intro{font-size:1rem;line-height:1.75;color:#aeadA7;max-width:63ch;margin-bottom:28px}
+body.noir-edition.onboarding .characters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:17px;max-width:none}
+body.noir-edition.onboarding .character{min-width:0;border:1px solid #ffffff29;border-radius:4px;background:#ffffff04;padding-bottom:15px;box-shadow:none}
+body.noir-edition.onboarding .character .portrait{background:#171717;border-color:#ffffff16}
+body.noir-edition.onboarding .character strong{font:500 1rem/1.4 var(--type-body);color:#f0f0e9;margin:14px 7px 0;overflow-wrap:anywhere}
+body.noir-edition.onboarding .character small{font:.75rem/1.5 var(--type-body);letter-spacing:0;color:#99998f;margin:7px}
+body.noir-edition.onboarding .character[aria-pressed=true]{border-color:var(--tone,#f4f4f0);box-shadow:0 0 0 1px var(--tone,#f4f4f0)}
+body.noir-edition.onboarding #characterTraits{margin:28px 0;padding:26px;border:1px solid #ffffff24;border-radius:4px;background:#121212}
+body.noir-edition.onboarding .character-world-label{font-size:.75rem;letter-spacing:.07em;color:#a7a79e}
+body.noir-edition.onboarding .character-trait-heading h2{font:400 3.2rem/1.1 var(--type-display);letter-spacing:0;color:#f4f4f0}
+body.noir-edition.onboarding .character-trait-heading p,body.noir-edition.onboarding .trait-grid p{font-size:1rem;line-height:1.8;color:#b6b6ad}
+body.noir-edition.onboarding .trait-grid{gap:24px}
+body.noir-edition.onboarding .trait-grid>div{background:none;border-color:#ffffff1c;border-radius:0}
+body.noir-edition.onboarding .trait-grid>div>span{font:.75rem/1.6 var(--type-body);letter-spacing:.07em;color:#d0d0c5}
+body.noir-edition.onboarding .trait-grid strong{font-size:1rem;line-height:1.5;color:#eee}
+body.noir-edition.onboarding .trait-grid b{font-size:.875rem;color:var(--accent,#eee)}
+body.noir-edition.onboarding .onboarding-name label,body.noir-edition.onboarding .back-account{font-size:.875rem}
+body.noir-edition.onboarding .onboarding-name input{font-size:1rem;border:1px solid #ffffff35;border-radius:3px;background:#131313;color:#eee;padding:12px}
+body.noir-edition.onboarding.character-stage .continue{background:#f4f4f0;border-color:#f4f4f0;color:#111;border-radius:3px;font-size:1rem;box-shadow:none}
+body.noir-edition.onboarding .hint,body.noir-edition.onboarding .onboarding-privacy{font-size:.875rem;line-height:1.8;color:#a4a49b}
+body.noir-edition.onboarding #error{font-size:.875rem;color:#ecadb7;line-height:1.7}
+/* Community pages read as a journal, with a stable poster column and comfortable prose. */
+body.noir-edition.type-edition .reviews-page-heading{grid-template-columns:minmax(0,1fr) minmax(250px,330px);gap:45px;margin:30px 0 42px;align-items:end}
+body.noir-edition.type-edition .reviews-page-heading h1{font:400 clamp(4rem,8.4vw,9rem)/.95 var(--type-display);letter-spacing:-.012em;color:#f4f4f0}
+body.noir-edition.type-edition .reviews-title-kicker{font:italic 400 .5em/1.1 Georgia,'Times New Roman',serif;color:#c6c6bd!important;letter-spacing:-.045em;text-transform:none}
+body.noir-edition.type-edition .reviews-title-word{color:#f4f4f0!important}
+body.noir-edition.type-edition .reviews-page-heading p{font-size:1rem;line-height:1.8;color:#aaa9a2;max-width:33ch}
+body.noir-edition.type-edition .reviews-page .review-toolbar{border-color:#ffffff28;padding:12px 0;margin-bottom:10px;gap:18px}
+body.noir-edition.type-edition .reviews-page .review-tabs button{font-size:.875rem;color:#9a9a92}
+body.noir-edition.type-edition .reviews-page .review-tabs button[aria-pressed=true]{color:#f4f4f0}
+body.noir-edition.type-edition .reviews-page .review-tabs button::after{background:#f4f4f0}
+body.noir-edition.type-edition .reviews-page .review-sort select{font-size:.875rem;color:#cdcdc5;background-color:#101010}
+body.noir-edition.type-edition .reviews-page .social-review{grid-template-columns:90px minmax(0,1fr);gap:32px;width:100%;max-width:1100px;padding:31px 0;border:0;border-bottom:1px solid #ffffff21;border-radius:0;background:none;box-shadow:none}
+body.noir-edition.type-edition .reviews-page .social-review-poster{width:90px;height:135px;border-radius:3px;border:1px solid #ffffff2d}
+body.noir-edition.type-edition .reviews-page .social-review h3{font:400 clamp(2rem,3vw,3rem)/1.1 var(--type-display);text-transform:uppercase;letter-spacing:0;color:#f4f4f0;overflow-wrap:anywhere}
+body.noir-edition.type-edition .reviews-page .review-prose{font:1.2rem/1.8 Georgia,'Times New Roman',serif;max-width:65ch;color:#c8c8bf}
+body.noir-edition.type-edition .reviews-page .social-review-byline,body.noir-edition.type-edition .reviews-page .social-review-rating>span:not(.rating-stars){color:#99998f;font-size:.75rem;line-height:1.7}
+body.noir-edition.type-edition .reviews-page .review-author{font-size:.875rem;color:#deded5}
+body.noir-edition.type-edition .reviews-page .follow-small,body.noir-edition.type-edition .reviews-page .review-reactions button,body.noir-edition.type-edition .reviews-page .review-reactions a{font-size:.875rem;line-height:1.5;color:#b1b1a7}
+body.noir-edition.type-edition .reviews-page .review-reactions button[aria-pressed=true]{color:#f4f4f0}
+body.noir-edition.type-edition .review-empty{background:#ffffff03;border:1px solid #ffffff1d;border-radius:4px;padding:32px 25px}
+body.noir-edition.type-edition .review-empty p{font-size:1rem;line-height:1.8;color:#aaa9a1;max-width:50ch;margin-inline:auto}
+/* Panoramic artwork and clean data columns carry a film page. */
+body.noir-edition.type-edition .movie-backdrop{height:clamp(360px,42vw,560px);background:#111}
+body.noir-edition.type-edition .movie-backdrop-shade{background:linear-gradient(0deg,#0b0b0b 0%,#0b0b0b99 30%,#0b0b0b10 85%),linear-gradient(90deg,#0b0b0b40,transparent 75%)}
+body.noir-edition.type-edition .movie-backdrop-label>a,body.noir-edition.type-edition .movie-backdrop-label .editorial-motion{font-size:.875rem;background:#11111188;border:1px solid #ffffff2c;color:#eee;border-radius:3px;backdrop-filter:blur(12px)}
+body.noir-edition.type-edition .type-movie-stage>.movie-title-heading{margin-top:-180px;padding-bottom:30px;border-color:#ffffff2a}
+body.noir-edition.type-edition .movie-title-heading h1{font:400 clamp(4rem,8.7vw,9.5rem)/1.01 var(--type-display);letter-spacing:-.005em;color:#f4f4f0;max-width:1180px;overflow-wrap:anywhere;text-transform:uppercase;margin:14px 0 25px}
+body.noir-edition.type-edition .movie-title-heading>.eyebrow,body.noir-edition.type-edition .movie-type-meta{font-size:.75rem;color:#c6c6bb;line-height:1.8;letter-spacing:.05em}
+body.noir-edition.type-edition .type-movie-stage .movie-editorial-layout{grid-template-columns:220px minmax(0,1fr);gap:clamp(32px,5vw,70px);margin-top:35px}
+body.noir-edition.type-edition .movie-page-poster{border:1px solid #ffffff2c;border-radius:3px;box-shadow:0 10px 32px #0004}
+body.noir-edition.type-edition .movie-tagline{font:italic 1.6rem/1.5 Georgia,'Times New Roman',serif;color:#e0e0d6}
+body.noir-edition.type-edition .movie-overview{font:1rem/1.9 var(--type-body);color:#b8b8af;max-width:70ch}
+body.noir-edition.type-edition .movie-section-nav{gap:25px;font-size:.875rem;border-color:#ffffff25;color:#e5e5dc}
+body.noir-edition.type-edition .movie-section-nav a{border-color:#ffffff3a}
+body.noir-edition.type-edition .movie-member-actions>button,body.noir-edition.type-edition .movie-poster-column>.artwork-link{font-size:.875rem;line-height:1.6;white-space:normal}
+body.noir-edition.type-edition .movie-your-rating,body.noir-edition.type-edition .movie-ratings{border-color:#ffffff24}
+body.noir-edition.type-edition .movie-rating-number{color:#f4f4f0}
+body.noir-edition.type-edition .movie-your-rating small,body.noir-edition.type-edition .movie-ratings p,body.noir-edition.type-edition .movie-rating-number>small{font-size:.75rem;color:#92928a;line-height:1.6}
+body.noir-edition.type-edition .rating-histogram i{background:#d7d7cc}
+body.noir-edition.type-edition .rating-histogram small{font-size:.75rem;color:#86867e}
+body.noir-edition.type-edition .film-review-heading h2,body.noir-edition.type-edition .movie-cast-section h2,body.noir-edition.type-edition .movie-streaming-section h2{font:400 clamp(2.5rem,4.4vw,4.6rem)/1.05 var(--type-display);letter-spacing:0;color:#f4f4f0}
+body.noir-edition.type-edition .film-review-heading h2 em,body.noir-edition.type-edition .movie-cast-section h2 em,body.noir-edition.type-edition .movie-streaming-section h2 em{font:italic 1em/1.1 Georgia,'Times New Roman',serif;letter-spacing:-.045em;color:#c6c6bd}
+body.noir-edition.type-edition .film-review-sort{font-size:.875rem;color:#b3b3a8;border-color:#ffffff26}
+body.noir-edition.type-edition .on-film .review-prose{font:1.125rem/1.85 Georgia,'Times New Roman',serif;color:#c5c5bc}
+body.noir-edition.type-edition .movie-cast-section .cast-card img{filter:none;border:1px solid #ffffff26;border-radius:3px}
+body.noir-edition.type-edition .movie-cast-section .cast-card strong{font-size:.875rem;line-height:1.5;color:#e8e8df}
+body.noir-edition.type-edition .movie-cast-section .cast-card small{font-size:.75rem;line-height:1.6;color:#99998f}
+body.noir-edition.type-edition .movie-streaming-section label,body.noir-edition.type-edition .movie-streaming-section h4,body.noir-edition.type-edition .provider-open{font-size:.875rem;color:#d0d0c5}
+body.noir-edition.type-edition .movie-streaming-section select{font-size:1rem;background-color:#171717;color:#e8e8df;border-color:#ffffff30;border-radius:3px;padding:12px}
+body.noir-edition.type-edition .providers .provider{background:#ffffff04;border:1px solid #ffffff24;border-radius:4px}
+body.noir-edition.type-edition .provider-note{font-size:.75rem;line-height:1.8;color:#96968e}
+body.noir-edition.type-edition .provider-note a{color:#d3d3c7}
+/* A review remains the member's own cover, poster and words. */
+body.noir-edition.type-edition .review-edition-cover{background:#111}
+body.noir-edition.type-edition .review-edition-cover-shade{background:linear-gradient(0deg,#0b0b0b,transparent 90%)}
+body.noir-edition.type-edition .review-edition-title h1{font:400 clamp(3.8rem,8.3vw,8.7rem)/1.03 var(--type-display);color:#f4f4f0;letter-spacing:0;overflow-wrap:anywhere}
+body.noir-edition.type-edition .review-edition-reading{min-width:0}
+body.noir-edition.type-edition .review-edition-body .review-prose{font-family:Georgia,'Times New Roman',serif;line-height:1.85;color:#d1d1c7}
+body.noir-edition.type-edition .movie-page .social-review-byline,body.noir-edition.type-edition .user-review-page .social-review-byline{font-size:.75rem;color:#97978c;line-height:1.7}
+body.noir-edition.type-edition .movie-page .review-author,body.noir-edition.type-edition .user-review-page .review-author{font-size:.875rem;color:#dfdfd3}
+body.noir-edition.type-edition .movie-page .review-reactions button,body.noir-edition.type-edition .movie-page .review-reactions a{font-size:.875rem;color:#b8b8aa}
+body.noir-edition.type-edition .reading-toolbar{border-color:#ffffff27;color:#d8d8ce;background:none}
+body.noir-edition.type-edition .reading-toolbar button,body.noir-edition.type-edition .review-edition-body .review-reactions>button{font-size:.875rem;color:#c4c4b9}
+body.noir-edition.type-edition .review-edition-poster-image{border-color:#ffffff32;border-radius:3px;box-shadow:0 9px 25px #0004}
+body.noir-edition.type-edition .review-edition-note{font-size:.875rem;line-height:1.8;color:#a9a99e;border-color:#ffffff24}
+body.noir-edition.type-edition .review-discussion .comment{border-color:#ffffff24;background:none;border-radius:0}
+body.noir-edition.type-edition .comment p{font:1.125rem/1.8 Georgia,'Times New Roman',serif;color:#d0d0c6}
+body.noir-edition.type-edition .comment small{font-size:.75rem;color:#8b8b82}
+/* Story surfaces stay neutral; progress and character choices retain their earned accents. */
+body.noir-edition.type-edition .simple-story-heading h1{font:400 clamp(3.2rem,6.6vw,6.8rem)/1.02 var(--type-display);letter-spacing:0;color:#f4f4f0}
+body.noir-edition.type-edition .simple-story-heading p{font-size:1rem;line-height:1.8;color:#a9a99f}
+body.noir-edition.type-edition .simple-story-card,body.noir-edition.type-edition .next-artwork,body.noir-edition.type-edition .story-extra,body.noir-edition.type-edition .development-card,body.noir-edition.type-edition .earned-feature{background:#141414;border-color:#ffffff25;border-radius:4px;box-shadow:none}
+body.noir-edition.type-edition .simple-story-title{background:#ffffff03;border-color:#ffffff20;padding:27px 30px}
+body.noir-edition.type-edition .simple-story-title h2{font:400 clamp(1.9rem,3.2vw,3rem)/1.15 var(--type-display);letter-spacing:0;color:#eeeeE5}
+body.noir-edition.type-edition .simple-story-content{padding:30px}
+body.noir-edition.type-edition .simple-story-prose{font:1.25rem/1.85 Georgia,'Times New Roman',serif;color:#d9d9cf}
+body.noir-edition.type-edition .simple-story-recap{font-size:1rem;line-height:1.85;color:#aaa99f}
+body.noir-edition.type-edition .story-step-label,body.noir-edition.type-edition .story-small-stats span{font-size:.875rem;line-height:1.6;color:#aaa99f}
+body.noir-edition.type-edition .story-small-stats span{border-color:#ffffff24;background:#ffffff03}
+body.noir-edition.type-edition .simple-task{padding:26px 30px;border-color:#ffffff25;background:#ffffff03}
+body.noir-edition.type-edition .simple-task h3{font:400 1.8rem/1.2 var(--type-display);letter-spacing:0;color:#efefe5}
+body.noir-edition.type-edition .simple-task p,body.noir-edition.type-edition .story-outcome,body.noir-edition.type-edition .story-extra p,body.noir-edition.type-edition .earned-feature p,body.noir-edition.type-edition .next-artwork p{font-size:1rem;line-height:1.85;color:#afafa4}
+body.noir-edition.type-edition .simple-task button,body.noir-edition.type-edition .next-artwork button,body.noir-edition.type-edition .story-extra summary{font-size:.875rem;line-height:1.6}
+body.noir-edition.type-edition .story-choices button{background:#ffffff03;border-color:#ffffff29;border-radius:4px;padding:20px}
+body.noir-edition.type-edition .story-choices button strong{font-size:1rem;line-height:1.6;color:#e7e7dd}
+body.noir-edition.type-edition .story-choices button small{font-size:.875rem;line-height:1.7;color:#aaa99f}
+body.noir-edition.type-edition .story-choices button b{font-size:.875rem;line-height:1.6;color:#c9c9bd}
+body.noir-edition.type-edition .story-choices button.chosen{background:color-mix(in srgb,var(--character-accent,#eee) 8%,#111);border-color:var(--character-accent,#eee)}
+body.noir-edition.type-edition .previously-on,body.noir-edition.type-edition .story-memory,body.noir-edition.type-edition .earned-lock-note{background:#ffffff03;border-color:#ffffff25;border-radius:4px}
+body.noir-edition.type-edition .earned-feature h3{font:400 1.8rem/1.2 var(--type-display);letter-spacing:0;color:#e7e7dc}
+body.noir-edition.type-edition .earned-feature>small,body.noir-edition.type-edition .earned-feature-top>b{font-size:.75rem;line-height:1.7;color:#97978c}
+body.noir-edition.type-edition .earned-feature>button{font-size:.875rem;line-height:1.6}
+body.noir-edition.type-edition .earned-feature.unlocked{border-color:color-mix(in srgb,var(--character-accent,#eee) 40%,#ffffff20)}
+body.noir-edition.type-edition .earned-feature.unlocked>button{background:#ffffff08;color:#eee;border-color:#ffffff35}
+/* Surrounding account chrome is neutral; custom covers, names, avatars and accents are untouched. */
+body.noir-edition.type-edition .personal-profile{border-color:#ffffff24;background:#121212;box-shadow:none}
+body.noir-edition.type-edition .profile-account-actions{border-color:#ffffff25;gap:15px}
+body.noir-edition.type-edition .profile-account-actions a,body.noir-edition.type-edition .profile-account-actions button{font-size:.875rem;line-height:1.7;color:#bcbcb0}
+body.noir-edition.type-edition .profile-favorites-empty{background:#ffffff03;border-color:#ffffff24;color:#aaa99f}
+body.noir-edition.type-edition .account-login-card{background:#ffffff03;border:1px solid #ffffff25;border-radius:4px;padding:27px;box-shadow:none}
+body.noir-edition.type-edition .account-login-card h3{font:400 2rem/1.2 var(--type-display);letter-spacing:0;color:#eee}
+body.noir-edition.type-edition .account-login-card p{font-size:1rem;line-height:1.8;color:#a7a79c}
+body.noir-edition.type-edition .account-login-card button{font-size:.875rem;line-height:1.6}
+/* Editing tools keep all their existing grid and ratio rules. */
+body.noir-edition dialog{background:#141414;color:#f4f4f0;border:1px solid #ffffff30;border-radius:5px;box-shadow:0 30px 100px #0009}
+body.noir-edition dialog::backdrop{background:#000a;backdrop-filter:blur(14px)}
+body.noir-edition dialog h2,body.noir-edition.type-edition .simple-profile-editor .profile-studio-heading h2,body.noir-edition.type-edition .review-composer-heading h2{font:400 clamp(2rem,4.7vw,3rem)/1.12 var(--type-display);letter-spacing:0;color:#f4f4f0;overflow-wrap:anywhere}
+body.noir-edition dialog p{font-size:1rem;line-height:1.75;color:#b6b6ab}
+body.noir-edition dialog label,body.noir-edition dialog legend,body.noir-edition dialog button,body.noir-edition dialog select{font-size:.875rem;line-height:1.6}
+body.noir-edition dialog input:not([type=checkbox]):not([type=range]):not([type=radio]),body.noir-edition dialog textarea{font-size:1rem;color:#eee;background:#0c0c0c;border:1px solid #ffffff2d;border-radius:3px;padding:12px}
+body.noir-edition dialog input::placeholder,body.noir-edition dialog textarea::placeholder{color:#76766e}
+body.noir-edition dialog select{background-color:#151515;color:#d9d9cd;border-color:#ffffff2d;border-radius:3px}
+body.noir-edition.type-edition .poster-studio,body.noir-edition.type-edition .profile-tmdb-picker{background:#141414;border-color:#ffffff30;border-radius:5px}
+body.noir-edition.type-edition .poster-studio-header,body.noir-edition.type-edition .poster-studio-toolbar,body.noir-edition.type-edition .poster-studio-footer,body.noir-edition.type-edition .profile-designer-footer,body.noir-edition.type-edition .profile-tmdb-footer{background:#141414;border-color:#ffffff25}
+body.noir-edition.type-edition .poster-studio-header p,body.noir-edition.type-edition .poster-studio-footer>span,body.noir-edition.type-edition .studio-lock,body.noir-edition.type-edition .profile-tmdb-footer>span{font-size:.875rem;line-height:1.7;color:#aaa99e}
+body.noir-edition.type-edition .poster-studio-option{background:#1a1a1a;border-color:#ffffff25;border-radius:3px}
+body.noir-edition.type-edition .poster-studio-caption b,body.noir-edition.type-edition .poster-studio-caption small{font-size:.75rem;line-height:1.5;color:#c7c7ba}
+body.noir-edition.type-edition .poster-studio-option[aria-pressed=true]{border-color:#f4f4f0}
+body.noir-edition.type-edition .profile-tmdb-result>strong{font-size:.875rem;line-height:1.5;color:#e0e0d4}
+body.noir-edition.type-edition .profile-tmdb-result>small{font-size:.75rem;line-height:1.65;color:#97978b}
+body.noir-edition.type-edition .profile-tmdb-result>img{border-color:#ffffff2b;border-radius:3px}
+body.noir-edition.type-edition .profile-tmdb-result:hover>img{border-color:#ffffff85}
+body.noir-edition.type-edition .profile-image-source-grid h3{font-size:.875rem;color:#cecec2;line-height:1.5}
+body.noir-edition.type-edition .profile-image-source-grid button{font-size:.875rem;line-height:1.5;color:#deded3;background:#ffffff04;border-color:#ffffff2b;border-radius:3px;white-space:normal}
+body.noir-edition.type-edition .profile-editor-fields,body.noir-edition.type-edition .simple-profile-extra,body.noir-edition.type-edition .profile-image-controls,body.noir-edition.type-edition .review-art-controls{border-color:#ffffff25;background:none}
+body.noir-edition.type-edition .profile-designer-footer .profile-sharing-note{font-size:.875rem!important;line-height:1.7!important;color:#98988c!important}
+body.noir-edition.type-edition .look-preset{background:#ffffff04;border-color:#ffffff25;border-radius:3px}
+body.noir-edition.type-edition .look-preset>b{font-size:.75rem;color:#c8c8bb}
+body.noir-edition.type-edition #socialReviewForm label,body.noir-edition.type-edition #socialReviewForm legend{font-size:.875rem;color:#c5c5b9}
+body.noir-edition.type-edition #socialReviewForm textarea{font:1.125rem/1.8 Georgia,'Times New Roman',serif;color:#e1e1d4}
+body.noir-edition.type-edition .review-film-result{background:#1b1b1b;border-color:#ffffff24}
+body.noir-edition.type-edition .review-film-result>span{font-size:.875rem;color:#d8d8cc}
+body.noir-edition.type-edition .review-film-result small{font-size:.75rem;color:#9d9d90}
+body.noir-edition.type-edition .review-writing-note,body.noir-edition.type-edition .review-privacy-note,body.noir-edition.type-edition .review-art-heading p{font-size:.875rem!important;line-height:1.7;color:#aaa99b}
+body.noir-edition.type-edition .rating-buttons button{font-size:.875rem;background:#ffffff03;border-color:#ffffff25;color:#b9b9ad}
+body.noir-edition.type-edition .rating-buttons button[aria-pressed=true]{background:#f4f4f0;color:#111;border-color:#f4f4f0}
+body.noir-edition.type-edition .rating-buttons button[aria-pressed=true] span{color:#111}
+body.noir-edition.type-edition .review-compose-art{border-color:#ffffff26;background:#ffffff03;border-radius:4px}
+body.noir-edition.type-edition .review-art-controls>button{font-size:.875rem;color:#d1d1c3;background:#ffffff04;border-color:#ffffff2e;border-radius:3px}
+body.noir-edition.type-edition .review-art-picker-heading>span{font-size:.875rem;color:#bdbdb0}
+body.noir-edition.type-edition .review-art-option{background:#1b1b1b;border-color:#ffffff2b;border-radius:3px}
+body.noir-edition.type-edition .review-art-option>span:not(.review-art-none){font-size:.75rem;color:#a6a698;line-height:1.5}
+body.noir-edition.type-edition .review-art-option>i{background:#f4f4f0;color:#111}
+@keyframes noirPanelArrive{from{opacity:.75;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1000px){
+ body.noir-edition.type-edition .type-movie-stage .movie-editorial-layout{grid-template-columns:185px minmax(0,1fr);gap:35px}
+ body.noir-edition.onboarding .welcome-layout{grid-template-columns:minmax(0,1fr) minmax(330px,.9fr);gap:35px}
+ body.noir-edition.onboarding .welcome-story h1{font-size:clamp(3.3rem,6.6vw,5rem)}
+}
+@media(max-width:900px){
+ body.noir-edition.onboarding .welcome-layout{grid-template-columns:minmax(0,1fr);gap:33px}
+ body.noir-edition.onboarding .welcome-story{padding-top:0}
+ body.noir-edition.onboarding .welcome-story h1{font-size:clamp(3.5rem,9.5vw,5.4rem);max-width:850px;margin-bottom:22px}
+ body.noir-edition.onboarding .welcome-story>p{max-width:55ch}
+ body.noir-edition.onboarding .welcome-features{display:none}
+ body.noir-edition.onboarding .auth-panel{width:100%}
+ body.noir-edition.onboarding .onboarding-steps{justify-content:flex-start;margin-bottom:28px}
+ body.noir-edition.type-edition .reviews-page-heading{grid-template-columns:1fr;gap:22px}
+ body.noir-edition.type-edition .reviews-page-heading>div{display:flex;align-items:center;justify-content:space-between;gap:25px}
+ body.noir-edition.type-edition .reviews-page-heading p{max-width:48ch;margin:0}
+}
+@media(max-width:600px){
+ body.noir-edition.onboarding>#onboarding{width:calc(100% - 40px);margin:20px auto 35px}
+ body.noir-edition.onboarding .onboarding-steps{gap:10px;margin-bottom:27px}
+ body.noir-edition.onboarding .onboarding-steps span{font-size:.75rem}
+ body.noir-edition.onboarding .welcome-story h1{font-size:clamp(3rem,12vw,4.4rem);line-height:1.03;margin:20px 0}
+ body.noir-edition.onboarding .welcome-story>p{font-size:1rem;line-height:1.8;max-width:38ch}
+ body.noir-edition.onboarding .login-character-orbit{margin-top:23px}
+ body.noir-edition.onboarding .login-character-orbit>img{width:42px;height:42px}
+ body.noir-edition.onboarding .login-character-orbit>span{font-size:.75rem;margin-left:12px;line-height:1.65}
+ body.noir-edition.onboarding .auth-panel{padding:25px 21px;border-radius:3px}
+ body.noir-edition.onboarding .auth-panel h2{font-size:2.5rem}
+ body.noir-edition.onboarding .auth-panel .auth-tabs{gap:24px;margin-bottom:25px}
+ body.noir-edition.onboarding .characters{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 11px}
+ body.noir-edition.onboarding .character{padding-bottom:11px}
+ body.noir-edition.onboarding .character strong{font-size:.875rem;margin-inline:5px}
+ body.noir-edition.onboarding .character small{font-size:.75rem;line-height:1.45;margin-inline:4px}
+ body.noir-edition.onboarding .character-intro h1{font-size:clamp(2.7rem,10.8vw,4rem)}
+ body.noir-edition.onboarding #characterTraits{padding:22px 18px;margin-top:24px}
+ body.noir-edition.onboarding .trait-grid{grid-template-columns:1fr;gap:18px}
+ body.noir-edition.onboarding .character-trait-heading h2{font-size:2.6rem}
+ body.noir-edition.onboarding .continue{width:100%;min-width:0;font-size:1rem}
+ body.noir-edition.type-edition .reviews-page-heading{margin:22px 0 32px}
+ body.noir-edition.type-edition .reviews-page-heading h1{font-size:clamp(3.7rem,16vw,6rem)}
+ body.noir-edition.type-edition .reviews-page-heading>div{display:block}
+ body.noir-edition.type-edition .reviews-page-heading .primary{margin-top:19px}
+ body.noir-edition.type-edition .reviews-page .social-review{grid-template-columns:65px minmax(0,1fr);gap:18px;padding:25px 0}
+ body.noir-edition.type-edition .reviews-page .social-review-poster{width:65px;height:98px}
+ body.noir-edition.type-edition .reviews-page .social-review h3{font-size:1.9rem}
+ body.noir-edition.type-edition .reviews-page .review-prose{font-size:1.05rem;line-height:1.8}
+ body.noir-edition.type-edition .reviews-page .review-toolbar{flex-wrap:wrap;gap:8px 17px}
+ body.noir-edition.type-edition .reviews-page .review-tabs{gap:16px;flex-wrap:wrap}
+ body.noir-edition.type-edition .movie-backdrop{height:330px}
+ body.noir-edition.type-edition .type-movie-stage>.movie-title-heading{margin-top:-150px;padding-bottom:24px}
+ body.noir-edition.type-edition .movie-title-heading h1{font-size:clamp(3rem,13vw,5.4rem);line-height:1.05}
+ body.noir-edition.type-edition .type-movie-stage .movie-editorial-layout{display:block;margin-top:26px}
+ body.noir-edition.type-edition .movie-editorial-layout .movie-poster-column{grid-template-columns:110px minmax(0,1fr);gap:0 17px}
+ body.noir-edition.type-edition .movie-page-poster{width:110px}
+ body.noir-edition.type-edition .movie-member-actions>button{font-size:.875rem;padding:10px 11px}
+ body.noir-edition.type-edition .movie-poster-column>.artwork-link{font-size:.875rem;line-height:1.6;padding:9px 0}
+ body.noir-edition.type-edition .movie-your-rating small,body.noir-edition.type-edition .movie-ratings p{font-size:.75rem}
+ body.noir-edition.type-edition .movie-tagline{font-size:1.4rem}
+ body.noir-edition.type-edition .movie-overview{font-size:1rem;line-height:1.85}
+ body.noir-edition.type-edition .film-review-heading h2,body.noir-edition.type-edition .movie-cast-section h2,body.noir-edition.type-edition .movie-streaming-section h2{font-size:2.6rem}
+ body.noir-edition.type-edition .movie-cast-section .cast-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 12px}
+ body.noir-edition.type-edition .movie-cast-section .cast-card strong{font-size:.875rem;line-height:1.45}
+ body.noir-edition.type-edition .movie-cast-section .cast-card small{font-size:.75rem}
+ body.noir-edition.type-edition .review-edition-title h1{font-size:clamp(3rem,13vw,5rem)}
+ body.noir-edition.type-edition .review-edition-body .review-prose{font-size:var(--reader-size,20px);line-height:1.85}
+ body.noir-edition.type-edition .simple-story-title{padding:22px 20px;gap:15px}
+ body.noir-edition.type-edition .simple-story-title h2{font-size:1.9rem}
+ body.noir-edition.type-edition .simple-story-content{padding:23px 20px}
+ body.noir-edition.type-edition .simple-story-prose{font-size:1.125rem;line-height:1.85}
+ body.noir-edition.type-edition .simple-task{padding:23px 20px}
+ body.noir-edition.type-edition .simple-task>div:last-child{display:block}
+ body.noir-edition.type-edition .simple-task button{width:100%;margin-top:17px}
+ body.noir-edition.type-edition .story-choices{grid-template-columns:1fr;gap:12px}
+ body.noir-edition.type-edition .story-choices button{padding:18px}
+ body.noir-edition.type-edition .next-artwork{padding:22px 18px}
+ body.noir-edition.type-edition .account-login-card{padding:23px 20px}
+ body.noir-edition.type-edition .profile-designer-footer{flex-wrap:wrap;gap:16px}
+ body.noir-edition.type-edition .profile-designer-footer .profile-sharing-note{max-width:none;min-width:0}
+ body.noir-edition.type-edition .profile-image-source-grid [role=group]{flex-wrap:wrap}
+ body.noir-edition.type-edition .profile-image-source-grid button{min-width:0}
+ body.noir-edition.type-edition .profile-tmdb-picker{padding:23px 18px}
+}
+@media(max-width:360px){
+ body.noir-edition.onboarding .auth-panel{padding:23px 18px}
+ body.noir-edition.onboarding .onboarding-steps{gap:8px}
+ body.noir-edition.onboarding .character strong{font-size:.875rem}
+ body.noir-edition.onboarding .character small{font-size:.75rem}
+ body.noir-edition.type-edition .movie-editorial-layout .movie-poster-column{grid-template-columns:95px minmax(0,1fr);gap:0 14px}
+ body.noir-edition.type-edition .movie-page-poster{width:95px}
+ body.noir-edition.type-edition .movie-member-actions>button{padding:9px;font-size:.875rem}
+ body.noir-edition.type-edition .reviews-page .review-tabs{gap:12px}
+}
+body.noir-edition.motion-off .auth-panel,body.noir-edition.brand-motion-off .auth-panel{animation:none!important}
+@media(prefers-reduced-motion:reduce){body.noir-edition .auth-panel{animation:none!important}body.noir-edition .login-character-orbit>img{transition:none!important}}

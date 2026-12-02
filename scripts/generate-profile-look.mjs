@@ -1,0 +1,1 @@
+import fs from 'node:fs';const definition=JSON.parse(fs.readFileSync('public/cinema/profile-look.json','utf8'));fs.writeFileSync('public/cinema/profile-look.js','/* Generated from profile-look.json by scripts/generate-profile-look.mjs. */\nwindow.JebaProfileLook='+JSON.stringify(definition)+';\n');

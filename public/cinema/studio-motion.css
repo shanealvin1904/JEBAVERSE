@@ -1,0 +1,20 @@
+/* Measured titles keep their words. Selection opens one image mask and its type together. */
+body.studio-edition .studio-film-title{font-size:var(--studio-title-size,var(--studio-title-base));translate:0 var(--studio-title-shift,0px);animation:studioTitlePresence .75s cubic-bezier(.22,1,.36,1) backwards}
+body.studio-edition .studio-title-line{display:block;white-space:nowrap}
+body.studio-edition .studio-title-wrapped .studio-title-line{white-space:normal;overflow-wrap:anywhere}
+body.studio-edition.immersive-edition.noir-edition.type-edition .premium-home .is-spotlight-changing .type-feature-scene{animation:none}
+body.studio-edition .type-feature.is-spotlight-changing .studio-image-window{animation:immersiveFrameIn .7s cubic-bezier(.22,1,.36,1) both}
+body.studio-edition .type-feature.is-spotlight-changing .studio-title-line{animation:studioTitleIn .54s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--studio-title-line-index,0)*65ms)}
+@keyframes immersiveFrameIn{from{clip-path:inset(12% 46% 12% 46%);opacity:.6;filter:blur(1px)}to{clip-path:inset(0);opacity:1;filter:blur(0)}}
+@keyframes studioTitleIn{from{clip-path:inset(100% 0 0);opacity:.55;transform:translateY(.18em)}to{clip-path:inset(0);opacity:1;transform:translateY(0)}}
+@keyframes studioTitlePresence{from{clip-path:inset(100% 0 0);opacity:.4}to{clip-path:inset(0);opacity:1}}
+body.studio-edition.motion-off .studio-film-title,body.studio-edition.brand-motion-off .studio-film-title,body.studio-edition.page-asleep .studio-film-title{translate:none!important;animation:none!important;clip-path:none!important;opacity:1!important}
+body.studio-edition.motion-off .studio-image-window,body.studio-edition.brand-motion-off .studio-image-window,body.studio-edition.page-asleep .studio-image-window{animation:none!important}
+body.studio-edition.motion-off .studio-title-line,body.studio-edition.brand-motion-off .studio-title-line,body.studio-edition.page-asleep .studio-title-line{animation:none!important;clip-path:none!important;opacity:1!important;transform:none!important;filter:none!important}
+@media(prefers-reduced-motion:reduce){
+ body.studio-edition .studio-film-title{translate:none!important;animation:none!important;clip-path:none!important;opacity:1!important}
+ body.studio-edition .studio-image-window{animation:none!important}
+ body.studio-edition .studio-title-line{animation:none!important;clip-path:none!important;opacity:1!important;transform:none!important;filter:none!important}
+}
+
+body.studio-edition .editorial-hero-grid::after{background:radial-gradient(ellipse at var(--immersive-light-x,50%) var(--immersive-light-y,50%),#f0443210,transparent 55%)}

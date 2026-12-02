@@ -1,0 +1,207 @@
+/* One calm material palette, from account access to the artwork picker. */
+/* Member-owned cover, avatar, typography and accent settings remain untouched. */
+body.immersive-edition.noir-edition.onboarding #loginScene{opacity:.56;filter:none}
+body.immersive-edition.noir-edition.onboarding .shade{background:linear-gradient(90deg,#0a1010bb,#0a1010ec 78%),linear-gradient(0deg,#0a1010ed,transparent 85%)}
+body.immersive-edition.noir-edition.onboarding .onboarding-steps span{color:#81928a}
+body.immersive-edition.noir-edition.onboarding .onboarding-steps span.active{color:#f3f3ed}
+body.immersive-edition.noir-edition.onboarding .onboarding-steps i{background:#d8e6db25}
+body.immersive-edition.noir-edition.onboarding .welcome-story .eyebrow{color:#a6b2ad}
+body.immersive-edition.noir-edition.onboarding .welcome-story h1,body.immersive-edition.noir-edition.onboarding .welcome-story h1 em{color:#f3f3ed}
+body.immersive-edition.noir-edition.onboarding .welcome-story>p{color:#b7c3bb}
+body.immersive-edition.noir-edition.onboarding .welcome-features{color:#a6b2ad}
+body.immersive-edition.noir-edition.onboarding .welcome-features>span::before{color:#8ca096}
+body.immersive-edition.noir-edition.onboarding .login-character-orbit>img{border-color:#182120;box-shadow:0 5px 16px #0003}
+body.immersive-edition.noir-edition.onboarding .login-character-orbit>span{color:#a6b2ad}
+/* The account form is glass rather than a separate white card. */
+body.immersive-edition.noir-edition.onboarding .auth-panel{color-scheme:dark;background:linear-gradient(145deg,#182120ed,#121b1ae8);color:#f3f3ed;border:1px solid #dce8df2e;border-radius:8px;box-shadow:0 24px 65px #0005,inset 0 1px #f3fff409;backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px)}
+body.immersive-edition.noir-edition.onboarding .auth-panel .auth-tabs{border-color:#dbe6dc24}
+body.immersive-edition.noir-edition.onboarding .auth-panel .auth-tabs button{background:none;color:#96a69e;border:0;box-shadow:none}
+body.immersive-edition.noir-edition.onboarding .auth-panel .auth-tabs button:hover{color:#f3f3ed}
+body.immersive-edition.noir-edition.onboarding .auth-panel .auth-tabs button[aria-pressed=true]{color:#f3f3ed;background:none;box-shadow:inset 0 -2px #d6ff62}
+body.immersive-edition.noir-edition.onboarding .auth-panel h2{color:#f3f3ed}
+body.immersive-edition.noir-edition.onboarding .auth-panel p{color:#a6b2ad;font-size:1rem;line-height:1.75}
+body.immersive-edition.noir-edition.onboarding .auth-panel form label{font-size:.875rem;color:#c3cfc6}
+body.immersive-edition.noir-edition.onboarding .auth-panel form input:not([type=checkbox]){background:#0a1211c9;color:#f3f3ed;border:1px solid #c6dacf2d;border-radius:4px;box-shadow:inset 0 1px 3px #0002;font-size:1rem}
+body.immersive-edition.noir-edition.onboarding .auth-panel form input::placeholder{color:#71857a}
+body.immersive-edition.noir-edition.onboarding .auth-panel form input:hover{border-color:#c7d8ce4a}
+body.immersive-edition.noir-edition.onboarding .auth-panel form input:focus-visible{outline:2px solid #d6ff62;outline-offset:3px;border-color:#d6ff6266}
+body.immersive-edition.noir-edition.onboarding .auth-panel .password-toggle{color:#a6b2ad;background:none;border:0}
+body.immersive-edition.noir-edition.onboarding .auth-panel .password-toggle:hover{color:#f3f3ed;background:#d7e9dd08}
+body.immersive-edition.noir-edition.onboarding .auth-panel .password-hint,body.immersive-edition.noir-edition.onboarding .auth-panel .auth-form-note,body.immersive-edition.noir-edition.onboarding .auth-panel .legacy-signin p{color:#a6b2ad!important;font-size:.875rem!important;line-height:1.7!important}
+body.immersive-edition.noir-edition.onboarding .auth-panel .password-meter{background:#dce6dd16}
+body.immersive-edition.noir-edition.onboarding .auth-panel .password-meter i{background:#d6ff62}
+body.immersive-edition.noir-edition.onboarding .auth-panel .auth-continue,body.immersive-edition.noir-edition.onboarding .auth-panel>.continue,body.immersive-edition.noir-edition.onboarding .auth-panel form>.continue{background:#d6ff62;border-color:#d6ff62;color:#10180c;border-radius:4px;box-shadow:0 6px 22px #a7d64d0d;font-size:1rem!important}
+body.immersive-edition.noir-edition.onboarding .auth-panel .auth-continue:hover,body.immersive-edition.noir-edition.onboarding .auth-panel>.continue:hover,body.immersive-edition.noir-edition.onboarding .auth-panel form>.continue:hover{background:#e2ff95;border-color:#e2ff95;color:#10180c;box-shadow:0 7px 24px #b4db6514;transform:translateY(-1px)}
+body.immersive-edition.noir-edition.onboarding .auth-panel .auth-secondary button{color:#b6c5ba;background:none}
+body.immersive-edition.noir-edition.onboarding .auth-panel .auth-secondary button:hover{color:#f3f3ed}
+body.immersive-edition.noir-edition.onboarding .auth-panel .legacy-signin{border-color:#dce8df24}
+body.immersive-edition.noir-edition.onboarding .auth-panel .legacy-signin button{background:#d5e8dc05;border-color:#dce8df2b;color:#d4ded6;border-radius:4px}
+body.immersive-edition.noir-edition.onboarding .auth-panel .legacy-signin button:hover{background:#dce8df0c;border-color:#dce8df50;color:#f3f3ed}
+body.immersive-edition.noir-edition.onboarding .auth-panel .current-session{background:#0b14114d;border-color:#dce8df22;border-radius:4px;color:#a6b2ad}
+body.immersive-edition.noir-edition.onboarding .auth-panel .current-session button{background:#dce8df06;border-color:#dce8df29;color:#d6e1d7;border-radius:4px}
+body.immersive-edition.noir-edition.onboarding .auth-panel .form-error{color:#f2b3bc;font-size:.875rem;line-height:1.7}
+body.immersive-edition.noir-edition.onboarding .auth-panel .recovery-code{background:#0a1211;color:#e0eadf;border-color:#dce8df2d;border-radius:4px;font-size:1rem}
+body.immersive-edition.noir-edition.onboarding .auth-panel .recovery-actions button,body.immersive-edition.noir-edition.onboarding .auth-panel .back-account{background:#dce8df05;border-color:#dce8df2d;color:#c3d1c5;border-radius:4px}
+body.immersive-edition.noir-edition.onboarding .auth-panel .saved-code-check{color:#b7c4ba;font-size:.875rem}
+body.immersive-edition.noir-edition.onboarding .auth-panel .saved-code-check input{accent-color:#d6ff62}
+body.immersive-edition.noir-edition.onboarding .auth-panel .pin-device-icon,body.immersive-edition.noir-edition.onboarding .auth-panel .pin-greeting{color:#d9e3da}
+/* Character color communicates the chosen identity, not unrelated interface states. */
+body.immersive-edition.noir-edition.onboarding .character-intro .eyebrow,body.immersive-edition.noir-edition.onboarding .character-intro .intro{color:#a6b2ad}
+body.immersive-edition.noir-edition.onboarding .character-intro h1,body.immersive-edition.noir-edition.onboarding .character-intro h1 em{color:#f3f3ed}
+body.immersive-edition.noir-edition.onboarding .character{background:linear-gradient(145deg,#182120c9,#121b1ae6);border-color:#dce8df26;border-radius:6px;box-shadow:0 7px 20px #0002}
+body.immersive-edition.noir-edition.onboarding .character .portrait{background:#101917;border-color:#dce8df17}
+body.immersive-edition.noir-edition.onboarding .character strong{color:#f3f3ed}
+body.immersive-edition.noir-edition.onboarding .character small{color:#8fa297}
+body.immersive-edition.noir-edition.onboarding .character[aria-pressed=true]{border-color:var(--tone,#d6ff62);box-shadow:0 0 0 1px var(--tone,#d6ff62)}
+body.immersive-edition.noir-edition.onboarding #characterTraits{background:#121b1ad9;border-color:#dce8df28;border-radius:6px;box-shadow:0 10px 30px #0002}
+body.immersive-edition.noir-edition.onboarding .character-world-label,body.immersive-edition.noir-edition.onboarding .trait-grid>div>span{color:#92aa9b}
+body.immersive-edition.noir-edition.onboarding .character-trait-heading h2,body.immersive-edition.noir-edition.onboarding .trait-grid strong{color:#f3f3ed}
+body.immersive-edition.noir-edition.onboarding .character-trait-heading p,body.immersive-edition.noir-edition.onboarding .trait-grid p{color:#a6b2ad}
+body.immersive-edition.noir-edition.onboarding .onboarding-name input{background:#0a1211;color:#f3f3ed;border-color:#dce8df30;border-radius:4px}
+body.immersive-edition.noir-edition.onboarding.character-stage .continue{background:#d6ff62;border-color:#d6ff62;color:#10180c;border-radius:4px;box-shadow:none}
+body.immersive-edition.noir-edition.onboarding .hint,body.immersive-edition.noir-edition.onboarding .onboarding-privacy{color:#93a69a}
+body.immersive-edition.noir-edition.onboarding #error{color:#f2b3bc}
+/* Film and review pages keep the image as the focal point. */
+body.immersive-edition.noir-edition.type-edition .reviews-page-heading h1,body.immersive-edition.noir-edition.type-edition .reviews-title-word{color:#f3f3ed!important}
+body.immersive-edition.noir-edition.type-edition .reviews-title-kicker{color:#c0d0c2!important}
+body.immersive-edition.noir-edition.type-edition .reviews-page-heading p{color:#a6b2ad}
+body.immersive-edition.noir-edition.type-edition .reviews-page .review-toolbar{border-color:#dce8df25}
+body.immersive-edition.noir-edition.type-edition .reviews-page .review-tabs button{color:#8fa297}
+body.immersive-edition.noir-edition.type-edition .reviews-page .review-tabs button[aria-pressed=true]{color:#f3f3ed}
+body.immersive-edition.noir-edition.type-edition .reviews-page .review-tabs button::after{background:#d6ff62}
+body.immersive-edition.noir-edition.type-edition .reviews-page .review-sort select{color:#c6d4c8;background-color:#121b1a;border-color:#dce8df25}
+body.immersive-edition.noir-edition.type-edition .reviews-page .social-review{border-color:#dce8df22}
+body.immersive-edition.noir-edition.type-edition .reviews-page .social-review h3{color:#f3f3ed}
+body.immersive-edition.noir-edition.type-edition .reviews-page .review-prose{color:#c1cec4}
+body.immersive-edition.noir-edition.type-edition .reviews-page .social-review-byline,body.immersive-edition.noir-edition.type-edition .reviews-page .social-review-rating>span:not(.rating-stars){color:#90a297}
+body.immersive-edition.noir-edition.type-edition .reviews-page .review-author{color:#d6e0d6}
+body.immersive-edition.noir-edition.type-edition .reviews-page .follow-small,body.immersive-edition.noir-edition.type-edition .reviews-page .review-reactions button,body.immersive-edition.noir-edition.type-edition .reviews-page .review-reactions a{color:#a6b2ad}
+body.immersive-edition.noir-edition.type-edition .reviews-page .review-reactions button[aria-pressed=true]{color:#e4f0d2}
+body.immersive-edition.noir-edition.type-edition .review-empty{background:#121b1a80;border-color:#dce8df23;border-radius:6px}
+body.immersive-edition.noir-edition.type-edition .review-empty p{color:#a6b2ad}
+body.immersive-edition.noir-edition.type-edition .movie-backdrop,body.immersive-edition.noir-edition.type-edition .review-edition-cover{background:#0a1010}
+body.immersive-edition.noir-edition.type-edition .movie-backdrop-shade{background:linear-gradient(0deg,#0a1010 0%,#0a101099 30%,#0a101010 85%),linear-gradient(90deg,#0a101040,transparent 75%)}
+body.immersive-edition.noir-edition.type-edition .movie-backdrop-label>a,body.immersive-edition.noir-edition.type-edition .movie-backdrop-label .editorial-motion{background:#101b17a6;border-color:#dce8df2c;color:#d9e4da;border-radius:5px;backdrop-filter:blur(16px)}
+body.immersive-edition.noir-edition.type-edition .type-movie-stage>.movie-title-heading{border-color:#dce8df29}
+body.immersive-edition.noir-edition.type-edition .movie-title-heading h1{color:#f3f3ed}
+body.immersive-edition.noir-edition.type-edition .movie-title-heading>.eyebrow,body.immersive-edition.noir-edition.type-edition .movie-type-meta{color:#bbcbbf}
+body.immersive-edition.noir-edition.type-edition .movie-page-poster,body.immersive-edition.noir-edition.type-edition .review-edition-poster-image{border-color:#dce8df30;border-radius:5px;box-shadow:0 12px 32px #0004}
+body.immersive-edition.noir-edition.type-edition .movie-tagline{color:#dce5d8}
+body.immersive-edition.noir-edition.type-edition .movie-overview{color:#aebeb2}
+body.immersive-edition.noir-edition.type-edition .movie-section-nav,body.immersive-edition.noir-edition.type-edition .movie-section-nav a,body.immersive-edition.noir-edition.type-edition .movie-your-rating,body.immersive-edition.noir-edition.type-edition .movie-ratings,body.immersive-edition.noir-edition.type-edition .film-review-sort{border-color:#dce8df25;color:#b9cbbb}
+body.immersive-edition.noir-edition.type-edition .movie-rating-number{color:#f3f3ed}
+body.immersive-edition.noir-edition.type-edition .movie-your-rating small,body.immersive-edition.noir-edition.type-edition .movie-ratings p,body.immersive-edition.noir-edition.type-edition .movie-rating-number>small{color:#8da294}
+body.immersive-edition.noir-edition.type-edition .rating-histogram i{background:#bbcdb9}
+body.immersive-edition.noir-edition.type-edition .rating-histogram small{color:#80978a}
+body.immersive-edition.noir-edition.type-edition .film-review-heading h2,body.immersive-edition.noir-edition.type-edition .movie-cast-section h2,body.immersive-edition.noir-edition.type-edition .movie-streaming-section h2{color:#f3f3ed}
+body.immersive-edition.noir-edition.type-edition .film-review-heading h2 em,body.immersive-edition.noir-edition.type-edition .movie-cast-section h2 em,body.immersive-edition.noir-edition.type-edition .movie-streaming-section h2 em{color:#c7d8c4}
+body.immersive-edition.noir-edition.type-edition .on-film .review-prose{color:#bfcec2}
+body.immersive-edition.noir-edition.type-edition .movie-cast-section .cast-card img{border-color:#dce8df29;border-radius:5px;filter:none}
+body.immersive-edition.noir-edition.type-edition .movie-cast-section .cast-card strong{color:#e4e9de}
+body.immersive-edition.noir-edition.type-edition .movie-cast-section .cast-card small{color:#90a297}
+body.immersive-edition.noir-edition.type-edition .movie-streaming-section label,body.immersive-edition.noir-edition.type-edition .movie-streaming-section h4,body.immersive-edition.noir-edition.type-edition .provider-open{color:#c0d1c2}
+body.immersive-edition.noir-edition.type-edition .movie-streaming-section select{background-color:#121b1a;color:#d6e2d5;border-color:#dce8df2c;border-radius:5px}
+body.immersive-edition.noir-edition.type-edition .providers .provider{background:#121b1aa8;border-color:#dce8df25;border-radius:6px;box-shadow:0 5px 18px #0002}
+/* Current streaming markup: keep the existing responsive grid and full-color logos. */
+body.immersive-edition.noir-edition .ott-group h4{font:500 1rem/1.5 var(--type-body);color:#dbe6dc}
+body.immersive-edition.noir-edition .ott-providers{min-width:0}
+body.immersive-edition.noir-edition .ott-provider{min-width:0;background:linear-gradient(135deg,#182120b8,#121b1ad9);border-color:#dce8df27;border-radius:6px;box-shadow:0 5px 18px #0002;transition:border-color .2s,background .2s}
+body.immersive-edition.noir-edition .ott-provider:hover{background:#182120;border-color:#dce8df48}
+body.immersive-edition.noir-edition .ott-provider:focus-within{border-color:#d6ff6266}
+body.immersive-edition.noir-edition .ott-provider>img{filter:none;opacity:1;border-radius:6px}
+body.immersive-edition.noir-edition .ott-initial{background:#22302a;color:#d7e5d5;border-radius:6px}
+body.immersive-edition.noir-edition .ott-provider>div{min-width:0}
+body.immersive-edition.noir-edition .ott-provider strong{font:500 .875rem/1.55 var(--type-body);color:#e3ebdf;white-space:normal;overflow-wrap:anywhere}
+body.immersive-edition.noir-edition .ott-provider-links{min-width:0;gap:8px 16px}
+body.immersive-edition.noir-edition .ott-provider-links>a,body.immersive-edition.noir-edition .ott-provider-links>a:nth-child(2){max-width:100%;min-width:0;font:.875rem/1.6 var(--type-body);color:#b9cbbb;white-space:normal;overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:#b9cbbb66;text-underline-offset:4px;border-radius:2px}
+body.immersive-edition.noir-edition .ott-provider-links>a:hover{color:#f3f3ed;text-decoration-color:#f3f3ed}
+body.immersive-edition.noir-edition .ott-provider-links>a:focus-visible,body.immersive-edition.noir-edition .ott-main-link:focus-visible{outline:2px solid #d6ff62;outline-offset:4px;color:#f3f3ed}
+body.immersive-edition.noir-edition .ott-main-link{max-width:100%;font:.875rem/1.6 var(--type-body);background:#18212099;color:#d4e2cf;border-color:#dce8df2e;border-radius:5px;white-space:normal;overflow-wrap:anywhere}
+body.immersive-edition.noir-edition .ott-main-link:hover{background:#182120;border-color:#dce8df55;color:#f3f3ed}
+body.immersive-edition.noir-edition .ott-empty p{font-size:1rem;line-height:1.8;color:#a6b2ad}
+body.immersive-edition.noir-edition.type-edition .provider-note{color:#8ca294}
+body.immersive-edition.noir-edition.type-edition .provider-note a{color:#bbd0b8}
+body.immersive-edition.noir-edition.type-edition .review-edition-cover-shade{background:linear-gradient(0deg,#0a1010,transparent 90%)}
+body.immersive-edition.noir-edition.type-edition .review-edition-title h1{color:#f3f3ed}
+body.immersive-edition.noir-edition.type-edition .review-edition-body .review-prose{color:#d0dccd}
+body.immersive-edition.noir-edition.type-edition .movie-page .social-review-byline,body.immersive-edition.noir-edition.type-edition .user-review-page .social-review-byline{color:#8fa496}
+body.immersive-edition.noir-edition.type-edition .movie-page .review-author,body.immersive-edition.noir-edition.type-edition .user-review-page .review-author{color:#dce5d7}
+body.immersive-edition.noir-edition.type-edition .movie-page .review-reactions button,body.immersive-edition.noir-edition.type-edition .movie-page .review-reactions a,body.immersive-edition.noir-edition.type-edition .reading-toolbar button,body.immersive-edition.noir-edition.type-edition .review-edition-body .review-reactions>button{color:#a6b2ad}
+body.immersive-edition.noir-edition.type-edition .reading-toolbar{border-color:#dce8df27;color:#c9d8c8}
+body.immersive-edition.noir-edition.type-edition .reading-toolbar [data-reader-focus][aria-pressed=true]{border-color:#d6ff6266;color:#d6ff62;background:#d6ff6207}
+body.immersive-edition.noir-edition.type-edition .review-edition-note{color:#97ac9b;border-color:#dce8df25}
+body.immersive-edition.noir-edition.type-edition .review-discussion .comment{border-color:#dce8df25}
+body.immersive-edition.noir-edition.type-edition .comment p{color:#c5d3c5}
+body.immersive-edition.noir-edition.type-edition .comment small{color:#83998c}
+/* Stories keep their own artwork and progression color in a quieter shared frame. */
+body.immersive-edition.noir-edition.type-edition .simple-story-heading h1,body.immersive-edition.noir-edition.type-edition .simple-story-title h2,body.immersive-edition.noir-edition.type-edition .simple-task h3,body.immersive-edition.noir-edition.type-edition .earned-feature h3{color:#f3f3ed}
+body.immersive-edition.noir-edition.type-edition .simple-story-heading p,body.immersive-edition.noir-edition.type-edition .simple-story-recap{color:#a6b2ad}
+body.immersive-edition.noir-edition.type-edition .simple-story-card,body.immersive-edition.noir-edition.type-edition .next-artwork,body.immersive-edition.noir-edition.type-edition .story-extra,body.immersive-edition.noir-edition.type-edition .development-card,body.immersive-edition.noir-edition.type-edition .earned-feature{background:linear-gradient(135deg,#182120bd,#121b1ad9);border-color:#dce8df25;border-radius:6px;box-shadow:0 8px 28px #0002}
+body.immersive-edition.noir-edition.type-edition .simple-story-title{background:#dce8df03;border-color:#dce8df21}
+body.immersive-edition.noir-edition.type-edition .simple-story-prose{color:#d4dfd0}
+body.immersive-edition.noir-edition.type-edition .story-step-label,body.immersive-edition.noir-edition.type-edition .story-small-stats span{color:#a0b2a4}
+body.immersive-edition.noir-edition.type-edition .story-small-stats span{border-color:#dce8df24;background:#dce8df03}
+body.immersive-edition.noir-edition.type-edition .simple-task{background:#dce8df03;border-color:#dce8df25}
+body.immersive-edition.noir-edition.type-edition .simple-task p,body.immersive-edition.noir-edition.type-edition .story-outcome,body.immersive-edition.noir-edition.type-edition .story-extra p,body.immersive-edition.noir-edition.type-edition .earned-feature p,body.immersive-edition.noir-edition.type-edition .next-artwork p{color:#a6b2ad}
+body.immersive-edition.noir-edition.type-edition .story-choices button{background:#dce8df03;border-color:#dce8df29;border-radius:5px;box-shadow:none}
+body.immersive-edition.noir-edition.type-edition .story-choices button strong{color:#e4ecde}
+body.immersive-edition.noir-edition.type-edition .story-choices button small{color:#a6b2ad}
+body.immersive-edition.noir-edition.type-edition .story-choices button b{color:#c5d5bd}
+body.immersive-edition.noir-edition.type-edition .story-choices button.chosen{background:color-mix(in srgb,var(--character-accent,#d6ff62) 8%,#121b1a)}
+body.immersive-edition.noir-edition.type-edition .previously-on,body.immersive-edition.noir-edition.type-edition .story-memory,body.immersive-edition.noir-edition.type-edition .earned-lock-note{background:#121b1aa3;border-color:#dce8df25;border-radius:5px}
+body.immersive-edition.noir-edition.type-edition .earned-feature>small,body.immersive-edition.noir-edition.type-edition .earned-feature-top>b{color:#8da393}
+body.immersive-edition.noir-edition.type-edition .earned-feature.unlocked>button{background:#dce8df05;color:#dbe8d2;border-color:#dce8df32}
+/* Only account surroundings change; custom profile art direction stays intact. */
+body.immersive-edition.noir-edition.type-edition .personal-profile{background:#121b1a;border-color:#dce8df25}
+body.immersive-edition.noir-edition.type-edition .profile-account-actions{border-color:#dce8df25}
+body.immersive-edition.noir-edition.type-edition .profile-account-actions a,body.immersive-edition.noir-edition.type-edition .profile-account-actions button{color:#a6b2ad}
+body.immersive-edition.noir-edition.type-edition .profile-favorites-empty{background:#121b1a80;border-color:#dce8df25;color:#91a799}
+body.immersive-edition.noir-edition.type-edition .account-login-card{background:#121b1a99;border-color:#dce8df27;border-radius:6px;box-shadow:0 5px 20px #0002}
+body.immersive-edition.noir-edition.type-edition .account-login-card h3{color:#edf2e6}
+body.immersive-edition.noir-edition.type-edition .account-login-card p{color:#a6b2ad}
+/* Picker geometry, upload choices and image ratios deliberately remain as implemented. */
+body.immersive-edition.noir-edition dialog{background:#121b1af5;color:#f3f3ed;border-color:#dce8df32;border-radius:8px;box-shadow:0 30px 100px #0009;backdrop-filter:blur(22px)}
+body.immersive-edition.noir-edition dialog::backdrop{background:#020807a8;backdrop-filter:blur(14px)}
+body.immersive-edition.noir-edition dialog h2,body.immersive-edition.noir-edition.type-edition .simple-profile-editor .profile-studio-heading h2,body.immersive-edition.noir-edition.type-edition .review-composer-heading h2{color:#f3f3ed}
+body.immersive-edition.noir-edition dialog p{color:#a6b2ad;font-size:1rem;line-height:1.75}
+body.immersive-edition.noir-edition dialog label,body.immersive-edition.noir-edition dialog legend{color:#b8cbbd;font-size:.875rem}
+body.immersive-edition.noir-edition dialog input:not([type=checkbox]):not([type=range]):not([type=radio]),body.immersive-edition.noir-edition dialog textarea{background:#0a1211;color:#edf3e8;border-color:#dce8df2d;border-radius:4px;font-size:1rem}
+body.immersive-edition.noir-edition dialog input::placeholder,body.immersive-edition.noir-edition dialog textarea::placeholder{color:#70877a}
+body.immersive-edition.noir-edition dialog select{background-color:#121b1a;color:#dce8d8;border-color:#dce8df2d;border-radius:4px}
+body.immersive-edition.noir-edition dialog input:focus-visible,body.immersive-edition.noir-edition dialog textarea:focus-visible,body.immersive-edition.noir-edition dialog select:focus-visible{outline:2px solid #d6ff62;outline-offset:3px}
+body.immersive-edition.noir-edition.type-edition .poster-studio,body.immersive-edition.noir-edition.type-edition .profile-tmdb-picker{background:#121b1af5;border-color:#dce8df30;border-radius:8px}
+body.immersive-edition.noir-edition.type-edition .poster-studio-header,body.immersive-edition.noir-edition.type-edition .poster-studio-toolbar,body.immersive-edition.noir-edition.type-edition .poster-studio-footer,body.immersive-edition.noir-edition.type-edition .profile-designer-footer,body.immersive-edition.noir-edition.type-edition .profile-tmdb-footer{background:#121b1a;border-color:#dce8df25}
+body.immersive-edition.noir-edition.type-edition .poster-studio-header p,body.immersive-edition.noir-edition.type-edition .poster-studio-footer>span,body.immersive-edition.noir-edition.type-edition .studio-lock,body.immersive-edition.noir-edition.type-edition .profile-tmdb-footer>span{color:#9eafa2}
+body.immersive-edition.noir-edition.type-edition .poster-studio-option{background:#182120;border-color:#dce8df25;border-radius:4px}
+body.immersive-edition.noir-edition.type-edition .poster-studio-caption b,body.immersive-edition.noir-edition.type-edition .poster-studio-caption small{color:#b7cbb9}
+body.immersive-edition.noir-edition.type-edition .poster-studio-option[aria-pressed=true]{border-color:#d6ff62}
+body.immersive-edition.noir-edition.type-edition .profile-tmdb-result>strong{color:#dae6d7}
+body.immersive-edition.noir-edition.type-edition .profile-tmdb-result>small{color:#8ca393}
+body.immersive-edition.noir-edition.type-edition .profile-tmdb-result>img{border-color:#dce8df29;border-radius:4px}
+body.immersive-edition.noir-edition.type-edition .profile-tmdb-result:hover>img{border-color:#b8d0b78c}
+body.immersive-edition.noir-edition.type-edition .profile-image-source-grid h3{color:#c5d6c3}
+body.immersive-edition.noir-edition.type-edition .profile-image-source-grid button{color:#dce8d6;background:#dce8df04;border-color:#dce8df2d;border-radius:4px}
+body.immersive-edition.noir-edition.type-edition .profile-editor-fields,body.immersive-edition.noir-edition.type-edition .simple-profile-extra,body.immersive-edition.noir-edition.type-edition .profile-image-controls,body.immersive-edition.noir-edition.type-edition .review-art-controls{border-color:#dce8df25}
+body.immersive-edition.noir-edition.type-edition .profile-designer-footer .profile-sharing-note{color:#90a798!important}
+body.immersive-edition.noir-edition.type-edition .look-preset{background:#dce8df04;border-color:#dce8df25;border-radius:4px}
+body.immersive-edition.noir-edition.type-edition .look-preset>b{color:#bfd1bc}
+body.immersive-edition.noir-edition.type-edition #socialReviewForm label,body.immersive-edition.noir-edition.type-edition #socialReviewForm legend{color:#bbcfbd}
+body.immersive-edition.noir-edition.type-edition #socialReviewForm textarea{color:#e0ebd9}
+body.immersive-edition.noir-edition.type-edition .review-film-result{background:#182120;border-color:#dce8df24}
+body.immersive-edition.noir-edition.type-edition .review-film-result>span{color:#d4e3cf}
+body.immersive-edition.noir-edition.type-edition .review-film-result small{color:#8ca492}
+body.immersive-edition.noir-edition.type-edition .review-writing-note,body.immersive-edition.noir-edition.type-edition .review-privacy-note,body.immersive-edition.noir-edition.type-edition .review-art-heading p{color:#a6b2ad}
+body.immersive-edition.noir-edition.type-edition .rating-buttons button{background:#dce8df03;border-color:#dce8df25;color:#a6b2ad}
+body.immersive-edition.noir-edition.type-edition .rating-buttons button[aria-pressed=true]{background:#d6ff62;border-color:#d6ff62;color:#10180c}
+body.immersive-edition.noir-edition.type-edition .rating-buttons button[aria-pressed=true] span{color:#10180c}
+body.immersive-edition.noir-edition.type-edition .review-compose-art{background:#dce8df03;border-color:#dce8df26;border-radius:5px}
+body.immersive-edition.noir-edition.type-edition .review-art-controls>button{color:#c8dcc6;background:#dce8df04;border-color:#dce8df2e;border-radius:4px}
+body.immersive-edition.noir-edition.type-edition .review-art-picker-heading>span{color:#a8c0aa}
+body.immersive-edition.noir-edition.type-edition .review-art-option{background:#182120;border-color:#dce8df2b;border-radius:4px}
+body.immersive-edition.noir-edition.type-edition .review-art-option>span:not(.review-art-none){color:#8ea694}
+body.immersive-edition.noir-edition.type-edition .review-art-option>i{background:#d6ff62;color:#10180c}
+@media(max-width:600px){
+ body.immersive-edition.noir-edition.onboarding .auth-panel{padding:25px 21px;border-radius:7px}
+ body.immersive-edition.noir-edition dialog,body.immersive-edition.noir-edition.type-edition .poster-studio,body.immersive-edition.noir-edition.type-edition .profile-tmdb-picker{border-radius:7px}
+}
+@media(max-width:360px){body.immersive-edition.noir-edition.onboarding .auth-panel{padding:23px 18px}}

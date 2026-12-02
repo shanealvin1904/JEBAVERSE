@@ -1,0 +1,155 @@
+[
+  {
+    "id": "batman",
+    "name": "Batman",
+    "title": "The Detective",
+    "color": "#e3ba62",
+    "motto": "Look closer. Every film leaves a clue.",
+    "description": "For thoughtful viewers who love mysteries, thrillers and a theory worth writing down.",
+    "preferredGenres": [
+      9648,
+      53
+    ],
+    "discoveryLabel": "Batman's case files",
+    "perk": "35 XP for a new mystery or thriller with a diary note of at least 80 characters.",
+    "tradeoff": "A diary note under 80 characters earns only 10 XP, even on a favorite genre.",
+    "logBase": 20,
+    "logBonus": 35,
+    "mission": {
+      "id": "detective",
+      "title": "Follow the clues",
+      "description": "Log 3 different mysteries or thrillers with diary notes of at least 80 characters.",
+      "goal": 3,
+      "xp": 100,
+      "badge": "Gotham Detective"
+    }
+  },
+  {
+    "id": "spider-man",
+    "name": "Spider-Man",
+    "title": "The Neighborhood Critic",
+    "color": "#fa7f98",
+    "motto": "Great films are better when you share them.",
+    "description": "For the social film fan who turns a personal obsession into a conversation.",
+    "preferredGenres": [
+      28,
+      12
+    ],
+    "discoveryLabel": "Your friendly neighborhood picks",
+    "perk": "30 XP for your first community review of each film, with at least 80 characters.",
+    "tradeoff": "New diary films earn 15 XP instead of the usual 20. Your strength is sharing.",
+    "logBase": 15,
+    "logBonus": 15,
+    "mission": {
+      "id": "neighbor",
+      "title": "Pass the obsession on",
+      "description": "Publish thoughtful reviews of 3 different films, at least 80 characters each.",
+      "goal": 3,
+      "xp": 100,
+      "badge": "Friendly Neighborhood Critic"
+    }
+  },
+  {
+    "id": "darth-vader",
+    "name": "Darth Vader",
+    "title": "The Epic Conqueror",
+    "color": "#b49aff",
+    "motto": "Commit to a bigger universe.",
+    "description": "For patient explorers of sweeping stories, towering worlds and long running times.",
+    "preferredGenres": [
+      878,
+      28,
+      18
+    ],
+    "discoveryLabel": "The empire's essential worlds",
+    "perk": "40 XP for a new diary film with a running time of 140 minutes or more.",
+    "tradeoff": "Films shorter than 90 minutes earn 10 XP. Mid-length films earn the usual 20.",
+    "logBase": 20,
+    "logBonus": 40,
+    "mission": {
+      "id": "epic",
+      "title": "Command the epic",
+      "description": "Log 3 different films with running times of at least 140 minutes.",
+      "goal": 3,
+      "xp": 100,
+      "badge": "Outer Rim Commander"
+    }
+  },
+  {
+    "id": "iron-man",
+    "name": "Iron Man",
+    "title": "The Collection Architect",
+    "color": "#ffc86a",
+    "motto": "Build something worth coming back to.",
+    "description": "For the curator who connects films into a collection with a point of view.",
+    "preferredGenres": [
+      878,
+      28
+    ],
+    "discoveryLabel": "Built for your imagination",
+    "perk": "45 XP for a new collection containing at least 3 different films.",
+    "tradeoff": "New diary films earn 15 XP instead of 20. Collections are your strongest route.",
+    "logBase": 15,
+    "logBonus": 15,
+    "mission": {
+      "id": "architect",
+      "title": "Build the armory",
+      "description": "Create 3 different collections, each with at least 3 films. Copied film sets do not count.",
+      "goal": 3,
+      "xp": 100,
+      "badge": "Stark Workshop Architect"
+    }
+  },
+  {
+    "id": "harry-potter",
+    "name": "Harry Potter",
+    "title": "The World Walker",
+    "color": "#83ddd0",
+    "motto": "There is always another world to discover.",
+    "description": "For lovers of fantasy, animation and adventures that make the everyday disappear.",
+    "preferredGenres": [
+      14,
+      12,
+      16
+    ],
+    "discoveryLabel": "A little movie magic",
+    "perk": "35 XP for a new fantasy, adventure or animated film in your diary.",
+    "tradeoff": "Diary films outside those genres earn 10 XP. Follow a little wonder.",
+    "logBase": 10,
+    "logBonus": 35,
+    "mission": {
+      "id": "worldwalker",
+      "title": "Open another portal",
+      "description": "Log 3 different fantasy, adventure or animated films.",
+      "goal": 3,
+      "xp": 100,
+      "badge": "Keeper of the Hidden Library"
+    }
+  },
+  {
+    "id": "joker",
+    "name": "Joker",
+    "title": "The Wild Card",
+    "color": "#a5ed9e",
+    "motto": "Expect the unexpected. Try something different.",
+    "description": "For curious viewers who would rather take a chance than stay in one lane.",
+    "preferredGenres": [
+      35,
+      53,
+      18
+    ],
+    "discoveryLabel": "The beautifully unexpected",
+    "perk": "A new diary film earns 10–40 XP. Each film's result is fixed for your account.",
+    "tradeoff": "Some films earn less than the usual 20 XP. Reloading or switching characters cannot reroll a reward.",
+    "logBase": 20,
+    "logBonus": 40,
+    "mission": {
+      "id": "wildcard",
+      "title": "Break your pattern",
+      "description": "Log 3 different films spanning 3 different primary genres.",
+      "goal": 3,
+      "xp": 100,
+      "badge": "Carnival Wild Card"
+    }
+  }
+]
