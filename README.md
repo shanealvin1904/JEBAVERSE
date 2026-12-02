@@ -6,11 +6,17 @@ This repository contains the complete frontend, backend, database migrations and
 
 A cinema diary and community site with live film discovery, taste-based recommendations, cast profiles, regional streaming listings, character stories and collectible artwork.
 
+## Maintenance and security
+
+Browser source is organized in `src/cinema`; a reproducible build delivers two scripts and one stylesheet per page while preserving the current interface. Unused redesign assets and UI scaffolding have been removed. See [ARCHITECTURE.md](ARCHITECTURE.md), [SECURITY.md](SECURITY.md) and [DEPLOYMENT.md](DEPLOYMENT.md) for source layout, trust boundaries, email setup and hosting portability.
+
+Run `npm run format:check`, `npm test` and `npm run build` before publishing. HTTP tests need a disposable local Worker.
+
 ## Accounts
 
 New users register with an email address, username and password, then choose a character. Gmail and other email addresses are accepted. Login works with username or email. Existing ChatGPT users can continue using their original login or add a username/password to the same account from Your account, preserving their films, story progress and owner access.
 
-Passwords use salted native scrypt hashes. Sessions and recovery codes are owned and validated by the server. New users save a private recovery code; email verification and reset-email delivery are not connected. Optional trusted-device PIN access requires password-authenticated setup. Explicit sign-in, lockout and revocation behavior is documented in [LOGIN-AND-STORY-UPDATE.md](LOGIN-AND-STORY-UPDATE.md).
+Passwords use salted native scrypt hashes. Sessions and recovery codes are owned and validated by the server. New users save a private recovery code. Email verification and reset messages use the optional protected Brevo integration; delivery is enabled only after the sender and runtime values are configured. Optional trusted-device PIN access requires password-authenticated setup. Explicit sign-in, lockout and revocation behavior is documented in [LOGIN-AND-STORY-UPDATE.md](LOGIN-AND-STORY-UPDATE.md).
 
 ## Character stories and artwork
 

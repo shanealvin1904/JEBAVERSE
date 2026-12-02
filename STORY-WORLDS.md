@@ -18,16 +18,16 @@ Check-in grants up to 10 XP once per account per day. Completing a daily mission
 
 Each character has eight claimable rewards, unlocked only by that character's earned XP or played days:
 
-| Requirement | Reward |
-| --- | --- |
-| 50 character XP | First personal-edition character poster |
-| 100 character XP | A story keepsake |
-| 150 character XP | A character interface theme |
-| 250 character XP | Second personal-edition poster |
-| 7 different days played as the character | A character return badge |
-| 3 completed daily tasks | A poster from a character movie via TMDB |
-| 7 completed daily tasks | A second movie poster |
-| 10 completed daily tasks | An original comic-style cover |
+| Requirement                              | Reward                                   |
+| ---------------------------------------- | ---------------------------------------- |
+| 50 character XP                          | First personal-edition character poster  |
+| 100 character XP                         | A story keepsake                         |
+| 150 character XP                         | A character interface theme              |
+| 250 character XP                         | Second personal-edition poster           |
+| 7 different days played as the character | A character return badge                 |
+| 3 completed daily tasks                  | A poster from a character movie via TMDB |
+| 7 completed daily tasks                  | A second movie poster                    |
+| 10 completed daily tasks                 | An original comic-style cover            |
 
 For Batman, these are The Last Signal, The Detective's Cipher, Gotham Gold, Dawn over Gotham and Seven Nights of Gotham. The other five paths have their own named artwork, keepsakes, palettes and badges. A separate lifetime badge still comes from each character's film/review/collection challenge.
 

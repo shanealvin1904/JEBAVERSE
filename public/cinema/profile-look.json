@@ -1,5 +1,32 @@
 {
-  "defaults": {"typography":"grotesk","nameStyle":"solid","titleScale":"classic","avatarShape":"circle","avatarFrame":"clean","avatarSize":"classic","coverHeight":"classic","coverMotion":"drift","coverTexture":"none","coverFocusX":50,"coverFocusY":50,"coverDim":55,"reviewDensity":"comfortable","favoriteLayout":"row"},
-  "enums": {"typography":["grotesk","serif","mono"],"nameStyle":["solid","outline","split"],"titleScale":["compact","classic","display"],"avatarShape":["circle","soft-square","squircle"],"avatarFrame":["clean","halo","orbit"],"avatarSize":["compact","classic","large"],"coverHeight":["short","classic","cinematic"],"coverMotion":["still","drift","breathe"],"coverTexture":["none","grain","grid"],"reviewDensity":["comfortable","compact"],"favoriteLayout":["row","stack"]},
-  "ranges": {"coverFocusX":[0,100],"coverFocusY":[0,100],"coverDim":[20,85]}
+  "defaults": {
+    "typography": "grotesk",
+    "nameStyle": "solid",
+    "titleScale": "classic",
+    "avatarShape": "circle",
+    "avatarFrame": "clean",
+    "avatarSize": "classic",
+    "coverHeight": "classic",
+    "coverMotion": "drift",
+    "coverTexture": "none",
+    "coverFocusX": 50,
+    "coverFocusY": 50,
+    "coverDim": 55,
+    "reviewDensity": "comfortable",
+    "favoriteLayout": "row"
+  },
+  "enums": {
+    "typography": ["grotesk", "serif", "mono"],
+    "nameStyle": ["solid", "outline", "split"],
+    "titleScale": ["compact", "classic", "display"],
+    "avatarShape": ["circle", "soft-square", "squircle"],
+    "avatarFrame": ["clean", "halo", "orbit"],
+    "avatarSize": ["compact", "classic", "large"],
+    "coverHeight": ["short", "classic", "cinematic"],
+    "coverMotion": ["still", "drift", "breathe"],
+    "coverTexture": ["none", "grain", "grid"],
+    "reviewDensity": ["comfortable", "compact"],
+    "favoriteLayout": ["row", "stack"]
+  },
+  "ranges": { "coverFocusX": [0, 100], "coverFocusY": [0, 100], "coverDim": [20, 85] }
 }

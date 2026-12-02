@@ -8,14 +8,14 @@ The static cinema shell checks `/api/me` before revealing content. Personal and 
 
 ## Paths and tradeoffs
 
-| Character | Strength | Tradeoff | One-time challenge |
-| --- | --- | --- | --- |
-| Batman | 35 XP for a new mystery/thriller diary film with a note of at least 80 characters | Notes under 80 characters earn 10 XP; other genres with a long note earn 20 | Log 3 qualifying mysteries/thrillers: Gotham Detective |
-| Spider-Man | 30 XP for a qualifying community review | New diary films earn 15 XP | Review 3 different film titles: Friendly Neighborhood Critic |
-| Darth Vader | 40 XP for a new diary film of at least 140 minutes | Films under 90 minutes earn 10 XP; other runtimes earn 20 | Log 3 epics: Outer Rim Commander |
-| Iron Man | 45 XP for a new collection of at least 3 different films | New diary films earn 15 XP | Create 3 distinct qualifying collections: Stark Workshop Architect |
-| Harry Potter | 35 XP for a new fantasy, adventure or animation diary film | Other genres earn 10 XP | Log 3 qualifying films: Keeper of the Hidden Library |
-| Joker | Each new diary film earns a fixed surprise of 10–40 XP | The amount may be below the normal 20 XP | Log films across 3 primary genres: Carnival Wild Card |
+| Character    | Strength                                                                          | Tradeoff                                                                    | One-time challenge                                                 |
+| ------------ | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Batman       | 35 XP for a new mystery/thriller diary film with a note of at least 80 characters | Notes under 80 characters earn 10 XP; other genres with a long note earn 20 | Log 3 qualifying mysteries/thrillers: Gotham Detective             |
+| Spider-Man   | 30 XP for a qualifying community review                                           | New diary films earn 15 XP                                                  | Review 3 different film titles: Friendly Neighborhood Critic       |
+| Darth Vader  | 40 XP for a new diary film of at least 140 minutes                                | Films under 90 minutes earn 10 XP; other runtimes earn 20                   | Log 3 epics: Outer Rim Commander                                   |
+| Iron Man     | 45 XP for a new collection of at least 3 different films                          | New diary films earn 15 XP                                                  | Create 3 distinct qualifying collections: Stark Workshop Architect |
+| Harry Potter | 35 XP for a new fantasy, adventure or animation diary film                        | Other genres earn 10 XP                                                     | Log 3 qualifying films: Keeper of the Hidden Library               |
+| Joker        | Each new diary film earns a fixed surprise of 10–40 XP                            | The amount may be below the normal 20 XP                                    | Log films across 3 primary genres: Carnival Wild Card              |
 
 Every completed challenge grants its badge and 100 XP once. Base rewards outside a character modifier are 20 XP for a new diary film, 15 XP for a qualifying review and 15 XP for a qualifying collection. Review text must contain at least 80 trimmed characters. Recommendations include a character-specific genre shelf alongside the existing personal taste shelves.
 

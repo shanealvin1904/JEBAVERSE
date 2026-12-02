@@ -1,0 +1,797 @@
+/* Motion respects the shared pause control and the system setting. */
+.onboarding .welcome-layout {
+  gap: 65px;
+  align-items: center;
+}
+.onboarding .welcome-story {
+  position: relative;
+  padding: 20px 0;
+  text-align: left;
+}
+.onboarding .welcome-story h1 {
+  font-size: clamp(40px, 4.6vw, 66px);
+  line-height: 1.07;
+  letter-spacing: -2.5px;
+  margin: 24px 0;
+}
+.onboarding .welcome-story h1 em {
+  color: #b8ffe4;
+}
+.onboarding .welcome-story > p {
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 340px;
+  color: #9ab2c2;
+}
+.onboarding .welcome-story .eyebrow {
+  justify-content: flex-start;
+  font-size: 8px;
+  letter-spacing: 1.7px;
+}
+.live-spark {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #b0ffe0;
+  box-shadow: 0 0 15px #7dffd7;
+  animation: signalPulse 3s ease-in-out infinite;
+}
+.onboarding .welcome-features {
+  gap: 10px;
+  font-size: 11px;
+}
+.onboarding .auth-panel {
+  position: relative;
+  overflow: hidden;
+  padding: 32px;
+  background: linear-gradient(140deg, #203440c9, #0d1524eb);
+  border-color: #c2f4ec33;
+  border-radius: 24px;
+  box-shadow:
+    0 25px 70px #0003,
+    inset 0 1px #f4fffb12;
+  animation: authReveal 0.6s both;
+  text-align: left;
+}
+.onboarding .auth-panel:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 70%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b3ffe8, transparent);
+  animation: authScan 7s ease-in-out infinite;
+  pointer-events: none;
+}
+.auth-panel .auth-tabs {
+  margin: 0 0 30px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #0003;
+}
+.auth-panel .auth-tabs button {
+  font-size: 11px;
+  padding: 11px 9px;
+  border: 0;
+  background: transparent;
+  border-radius: 9px;
+  color: #91a9b7;
+}
+.auth-panel .auth-tabs button[aria-pressed='true'] {
+  color: #cfffe9;
+  background: #c0ffe713;
+  box-shadow: inset 0 0 0 1px #baffdf20;
+}
+.auth-panel .auth-eyebrow {
+  font-size: 7px;
+  justify-content: flex-start;
+  color: #9ee7cd;
+  margin-bottom: 12px;
+}
+.onboarding .auth-panel h2 {
+  font-size: 32px;
+  letter-spacing: -1px;
+  margin: 10px 0 22px;
+  line-height: 1.2;
+}
+.onboarding .auth-panel form label {
+  font-size: 11px;
+  margin: 18px 0 8px;
+  color: #abc3cd;
+}
+.onboarding .auth-panel form input {
+  font-size: 14px;
+  padding: 13px 14px;
+  border-radius: 10px;
+  background: #07111e88;
+  border-color: #cee5f022;
+  color: #e2f5f0;
+  width: 100%;
+  min-width: 0;
+}
+.auth-panel input:focus-visible {
+  outline: 2px solid #b5ffdf88;
+  outline-offset: 2px;
+}
+.password-wrap {
+  position: relative;
+}
+.onboarding .auth-panel .password-wrap input {
+  padding-right: 65px;
+}
+.password-toggle {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  bottom: 6px;
+  background: transparent;
+  border: 0;
+  padding: 0 10px;
+  font-size: 10px;
+  color: #a7c9bc;
+  border-radius: 6px;
+}
+.onboarding .auth-panel .password-hint {
+  font-size: 10px;
+  line-height: 1.65;
+}
+.password-meter {
+  height: 3px;
+  background: #cee5ee13;
+  border-radius: 5px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+.password-meter i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #e1c085, #afffe0);
+  transition: width 0.3s;
+}
+.onboarding .auth-panel .auth-continue {
+  width: 100%;
+  min-width: 0;
+  padding: 15px;
+  font-size: 13px;
+  border-radius: 11px;
+  margin-top: 24px;
+}
+.auth-panel .auth-continue span {
+  float: right;
+  margin: 0;
+}
+.onboarding .auth-secondary button {
+  font-size: 10px;
+}
+.onboarding .auth-form-note {
+  font-size: 10px !important;
+  line-height: 1.8 !important;
+  color: #93adba !important;
+}
+.onboarding .legacy-signin p {
+  font-size: 10px;
+  color: #91a9b9;
+}
+.onboarding .legacy-signin button {
+  font-size: 11px;
+}
+.auth-trust {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 8px;
+  color: #7c9d9e;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid #b1dfe315;
+}
+.auth-panel[aria-busy='true'] .auth-continue {
+  animation: signalPulse 1.5s infinite;
+}
+.auth-panel .form-error {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #ffc0bc;
+}
+.current-session {
+  padding: 12px;
+  background: #b1ffe209;
+  border: 1px solid #b8ffe21e;
+  border-radius: 10px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 10px;
+  color: #9bbfb2;
+}
+.current-session span {
+  flex-basis: 100%;
+}
+.current-session button {
+  font-size: 10px;
+  padding: 6px 10px;
+}
+.login-character-orbit {
+  height: 220px;
+  max-width: 350px;
+  position: relative;
+  margin: 20px 0;
+}
+.login-orbit-ring {
+  position: absolute;
+  left: 40px;
+  top: 14px;
+  width: 220px;
+  height: 185px;
+  border: 1px solid #c5ffe51a;
+  border-radius: 50%;
+  transform: rotate(-25deg);
+}
+.login-orbit-ring:before {
+  content: '';
+  position: absolute;
+  inset: -17px;
+  border: 1px dashed #c5ffe513;
+  border-radius: 50%;
+  animation: brandOrbit 50s linear infinite;
+}
+.login-character-orbit img {
+  position: absolute;
+  width: 64px;
+  height: 74px;
+  object-fit: cover;
+  border-radius: 15px;
+  border: 1px solid #c6e9ff38;
+  background: #142236;
+  box-shadow: 0 15px 25px #0005;
+  left: calc(16px + var(--i) * 70px);
+  top: calc(40px + var(--i) * 14px);
+  transform: rotate(calc(-12deg + var(--i) * 7deg));
+  animation: portraitFloat 6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.9s);
+}
+.login-character-orbit > span {
+  position: absolute;
+  left: 35px;
+  bottom: 3px;
+  font-size: 7px;
+  letter-spacing: 2px;
+  color: #729b9e;
+  line-height: 1.9;
+}
+.login-character-orbit > span b {
+  font-weight: 400;
+  color: #c1dfd4;
+}
+.onboarding .security-step {
+  max-width: 510px;
+  margin: auto;
+}
+.security-step > p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #9cb6c5;
+}
+.security-step form .continue {
+  width: 100%;
+  min-width: 0;
+  margin-top: 25px;
+}
+.saved-code-check {
+  display: flex !important;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px !important;
+  margin: 25px 0 !important;
+  color: #bfd7cd;
+}
+.saved-code-check input {
+  width: 17px;
+  accent-color: #b2ffdf;
+}
+.onboarding .auth-panel .pin-entry {
+  font-size: 25px;
+  letter-spacing: 9px;
+  text-align: center;
+  padding: 18px;
+}
+.pin-device-icon {
+  font-size: 35px;
+  text-align: center;
+  color: #b8ffe2;
+  margin: 10px;
+}
+.pin-greeting {
+  font-size: 13px;
+  color: #9bbbad;
+  text-align: center;
+}
+.security-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.security-actions [hidden] {
+  display: none;
+}
+.story-cinematic .simple-story-heading h1 {
+  font-size: 42px;
+}
+.story-cinematic .simple-story-heading > div > p {
+  font-size: 12px;
+}
+.story-stage-track {
+  list-style: none;
+  display: flex;
+  gap: 0;
+  padding: 0;
+  margin: 26px 0;
+}
+.story-stage-track li {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #657d8a;
+  font-size: 11px;
+  border-bottom: 1px solid #d5ffee15;
+  padding: 0 0 16px;
+}
+.story-stage-track li b {
+  font-size: 9px;
+  font-weight: 400;
+  border: 1px solid #bddae324;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.story-stage-track li.current {
+  color: #c0ffe3;
+  border-color: #c0ffe388;
+}
+.story-stage-track li.current b {
+  box-shadow: 0 0 18px #baffdf15;
+  border-color: #baffdf66;
+}
+.story-stage-track li.done {
+  color: #97baab;
+}
+.chapter-panel {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  background: linear-gradient(120deg, #a9dafb08, #10202d99);
+  animation: authReveal 0.6s both;
+}
+.chapter-illustration {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--character-accent) 10%, transparent),
+    transparent 70%
+  );
+  border-right: 1px solid #bce2ff12;
+  min-height: 430px;
+}
+.chapter-illustration:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 3px, #00000008 4px);
+  pointer-events: none;
+}
+.chapter-illustration > img {
+  width: 155px;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 32px;
+  border: 1px solid color-mix(in srgb, var(--character-accent) 50%, transparent);
+  box-shadow: 0 20px 60px #0005;
+  transform: rotate(-4deg);
+  animation: chapterPortrait 8s ease-in-out infinite;
+}
+.chapter-illustration > span {
+  position: absolute;
+  bottom: 35px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--character-accent);
+}
+.chapter-orbit {
+  position: absolute;
+  width: 290px;
+  height: 290px;
+  border: 1px solid color-mix(in srgb, var(--character-accent) 13%, transparent);
+  border-radius: 50%;
+  animation: brandOrbit 45s linear infinite;
+}
+.chapter-orbit:before {
+  content: '';
+  position: absolute;
+  inset: 20px;
+  border: 1px dashed color-mix(in srgb, var(--character-accent) 18%, transparent);
+  border-radius: 50%;
+}
+.chapter-reading {
+  padding: 40px;
+}
+.chapter-reading > .eyebrow {
+  font-size: 8px;
+  letter-spacing: 1.7px;
+  color: var(--character-accent);
+}
+.chapter-reading > h2 {
+  font-size: 33px;
+  letter-spacing: -1px;
+  line-height: 1.2;
+  margin: 17px 0 24px;
+}
+.chapter-reading .simple-story-prose {
+  font-size: 20px;
+  line-height: 1.8;
+  font-weight: 400;
+  color: #c7d9df;
+}
+.chapter-quote {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--character-accent);
+  margin-bottom: 24px;
+}
+.chapter-hint {
+  font-size: 10px;
+  line-height: 1.9;
+  color: #88a4b2;
+  margin: 22px 0;
+}
+.story-next {
+  font-size: 11px;
+  padding: 14px 18px;
+}
+.chapter-reading .story-choices {
+  margin-top: 15px;
+}
+.chapter-reading .story-choices button {
+  padding: 18px;
+  background: #b3ffe907;
+  border: 1px solid #b2e6ff20;
+  border-radius: 13px;
+  gap: 10px;
+}
+.chapter-reading .story-choices button strong {
+  font-size: 12px;
+  line-height: 1.5;
+}
+.chapter-reading .story-choices button small {
+  font-size: 9px;
+  line-height: 1.7;
+}
+.chapter-reading .story-choices button b {
+  font-size: 10px;
+  color: var(--character-accent);
+}
+.story-chosen {
+  border-left: 2px solid var(--character-accent);
+  padding-left: 17px;
+  margin: 25px 0;
+}
+.story-chosen > span {
+  font-size: 10px;
+  color: var(--character-accent);
+}
+.story-chosen p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #a5c1c9;
+}
+.chapter-task,
+.chapter-resolution {
+  border: 1px solid #d2ffe319;
+  background: #b8ffe407;
+  border-radius: 17px;
+  padding: 24px;
+  margin-top: 30px;
+  animation: authReveal 0.5s both;
+}
+.chapter-task .eyebrow,
+.chapter-resolution .eyebrow {
+  font-size: 7px;
+}
+.chapter-task h3,
+.chapter-resolution h3 {
+  font-size: 23px;
+  letter-spacing: -0.5px;
+  margin: 13px 0;
+}
+.chapter-task p,
+.chapter-resolution p {
+  font-size: 12px;
+  line-height: 1.85;
+  color: #a2bac4;
+}
+.chapter-task button,
+.chapter-resolution button {
+  font-size: 11px;
+  margin-top: 10px;
+}
+.comic-page {
+  width: 100%;
+  max-width: 580px;
+  display: block;
+  margin: 20px auto;
+  border: 1px solid #cdf2ff20;
+  border-radius: 9px;
+}
+.comic-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 0;
+}
+.comic-controls span,
+.comic-caption {
+  font-size: 11px;
+  color: #95b8ba;
+}
+.comic-controls button {
+  font-size: 11px;
+}
+@keyframes authReveal {
+  from {
+    opacity: 0;
+    transform: translateY(13px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes authScan {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateX(-8%);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateX(8%);
+  }
+}
+@keyframes signalPulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes portraitFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -9px;
+  }
+}
+@keyframes chapterPortrait {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(1deg);
+  }
+}
+body.motion-off :is(.chapter-panel, .chapter-panel *),
+body.brand-motion-off :is(.auth-panel, .auth-panel:before, .login-character-orbit *, .live-spark) {
+  animation-play-state: paused !important;
+}
+@media (max-width: 850px) {
+  .onboarding .welcome-layout {
+    gap: 30px;
+  }
+  .onboarding .welcome-story h1 {
+    font-size: 45px;
+  }
+  .onboarding .auth-panel {
+    padding: 25px;
+  }
+  .login-character-orbit {
+    scale: 0.85;
+    transform-origin: left center;
+  }
+  .chapter-panel {
+    grid-template-columns: 170px 1fr;
+  }
+  .chapter-reading {
+    padding: 30px;
+  }
+  .chapter-illustration > img {
+    width: 115px;
+    height: 145px;
+  }
+  .story-cinematic .simple-story-heading h1 {
+    font-size: 35px;
+  }
+}
+@media (max-width: 650px) {
+  .onboarding .welcome-layout {
+    display: block;
+  }
+  .onboarding .welcome-story {
+    padding: 0 2px 26px;
+  }
+  .onboarding .welcome-story h1 {
+    font-size: 43px;
+    letter-spacing: -1.8px;
+    margin: 20px 0;
+  }
+  .onboarding .welcome-story h1 br:first-child {
+    display: none;
+  }
+  .onboarding .welcome-story > p {
+    font-size: 12px;
+    max-width: 300px;
+  }
+  .login-character-orbit {
+    height: 130px;
+    scale: 0.75;
+    margin: -15px 0 0;
+    transform-origin: top left;
+  }
+  .login-character-orbit > span {
+    display: none;
+  }
+  .login-orbit-ring {
+    height: 120px;
+  }
+  .onboarding .welcome-features {
+    font-size: 10px;
+    margin-top: 5px;
+  }
+  .onboarding .auth-panel {
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+  .onboarding .auth-panel h2 {
+    font-size: 29px;
+  }
+  .auth-trust {
+    font-size: 7px;
+  }
+  .onboarding .auth-panel form input {
+    font-size: 14px;
+  }
+  .onboarding .auth-panel .auth-continue {
+    font-size: 12px;
+  }
+  .onboarding .security-step {
+    padding: 24px 18px;
+  }
+  .security-step > p {
+    font-size: 12px;
+  }
+  .saved-code-check {
+    font-size: 11px !important;
+  }
+  .story-cinematic .simple-story-heading h1 {
+    font-size: 32px;
+  }
+  .story-stage-track {
+    margin: 23px 0;
+  }
+  .story-stage-track li {
+    display: grid;
+    gap: 8px;
+    font-size: 8px;
+    padding-bottom: 13px;
+  }
+  .story-stage-track li b {
+    font-size: 8px;
+    width: 23px;
+    height: 23px;
+  }
+  .chapter-panel {
+    display: block;
+  }
+  .chapter-illustration {
+    min-height: 150px;
+    height: 150px;
+    border-right: 0;
+    border-bottom: 1px solid #bad7ed14;
+  }
+  .chapter-illustration > img {
+    width: 85px;
+    height: 105px;
+    position: absolute;
+    left: 35px;
+  }
+  .chapter-illustration > span {
+    left: 150px;
+    bottom: 65px;
+    font-size: 9px;
+    letter-spacing: 1.2px;
+  }
+  .chapter-orbit {
+    width: 200px;
+    height: 200px;
+    left: -20px;
+  }
+  .chapter-reading {
+    padding: 25px 23px;
+  }
+  .chapter-reading > h2 {
+    font-size: 27px;
+  }
+  .chapter-reading .simple-story-prose {
+    font-size: 18px;
+    line-height: 1.8;
+  }
+  .chapter-reading > .eyebrow {
+    font-size: 7px;
+  }
+  .chapter-quote {
+    font-size: 12px;
+  }
+  .chapter-reading .story-choices {
+    grid-template-columns: 1fr;
+  }
+  .chapter-reading .story-choices button {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+  .chapter-reading .story-choices button small {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  .chapter-reading .story-choices button b {
+    grid-column: 2;
+    grid-row: 1/3;
+    align-self: center;
+  }
+  .story-next {
+    width: 100%;
+    font-size: 10px;
+    padding: 13px 9px;
+  }
+  .chapter-task,
+  .chapter-resolution {
+    padding: 20px;
+  }
+  .chapter-task h3,
+  .chapter-resolution h3 {
+    font-size: 21px;
+  }
+  .chapter-task p,
+  .chapter-resolution p {
+    font-size: 11px;
+  }
+  .chapter-task button,
+  .chapter-resolution button {
+    font-size: 10px;
+    width: 100%;
+    line-height: 1.7;
+  }
+  .comic-controls button {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .onboarding *,
+  .onboarding :before,
+  .story-cinematic * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

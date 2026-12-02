@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" class="access-check">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Jebaverse — your personal cinema universe. Discover, collect and remember every film."
+    />
+    <title>JEBAVERSE • Your cinema universe</title>
+
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <style>
+      html.access-check body {
+        visibility: hidden;
+      }
+    </style>
+
+    <link rel="preload" href="fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="preload" href="fonts/six-caps-regular.ttf" as="font" type="font/ttf" crossorigin />
+
+    <!-- cinema:styles -->
+    <!-- cinema:head -->
+  </head>
+  <body class="reference-edition cinema-edition">
+    <div class="city-glow" aria-hidden="true"></div>
+    <div class="shell">
+      <header class="app-header">
+        <a class="brand" href="#discover" aria-label="Jebaverse home"
+          ><b>J</b> JEBA<span>VERSE</span></a
+        >
+        <nav id="nav" aria-label="Main navigation"></nav>
+        <label class="search"
+          ><span aria-hidden="true">⌕</span
+          ><input
+            id="search"
+            type="search"
+            placeholder="Films, worlds, obsessions…"
+            aria-label="Search films" /></label
+        ><span class="local">◉ LOCAL COLLECTION</span
+        ><button class="primary" id="log">＋ Log film</button
+        ><button class="avatar" aria-label="Your account" onclick="location.hash = 'account'">
+          J
+        </button>
+      </header>
+      <main id="main"></main>
+      <footer>
+        <button id="export">↗ Export collection</button> JEBAVERSE
+        <span>Made for the love of the frame.</span
+        ><small>Curated catalog · Personal data saved on this browser</small>
+      </footer>
+    </div>
+    <dialog id="detail"></dialog>
+    <div id="toast" role="status"></div>
+
+    <!-- cinema:scripts -->
+  </body>
+</html>

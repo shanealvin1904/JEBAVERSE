@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.next/
+.vinext/
+.wrangler/
+.sites-runtime/
+work/
+outputs/
+drizzle/
+package-lock.json
+public/cinema/generated/
+public/cinema/profile-look.js
+scripts/vite/sites-vite-plugin.ts
+
+/public/cinema/*.html
+/src/cinema/scripts/profile-look.js

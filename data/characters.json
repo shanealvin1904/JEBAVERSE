@@ -6,10 +6,7 @@
     "color": "#e3ba62",
     "motto": "Look closer. Every film leaves a clue.",
     "description": "For thoughtful viewers who love mysteries, thrillers and a theory worth writing down.",
-    "preferredGenres": [
-      9648,
-      53
-    ],
+    "preferredGenres": [9648, 53],
     "discoveryLabel": "Batman's case files",
     "perk": "35 XP for a new mystery or thriller with a diary note of at least 80 characters.",
     "tradeoff": "A diary note under 80 characters earns only 10 XP, even on a favorite genre.",
@@ -31,10 +28,7 @@
     "color": "#fa7f98",
     "motto": "Great films are better when you share them.",
     "description": "For the social film fan who turns a personal obsession into a conversation.",
-    "preferredGenres": [
-      28,
-      12
-    ],
+    "preferredGenres": [28, 12],
     "discoveryLabel": "Your friendly neighborhood picks",
     "perk": "30 XP for your first community review of each film, with at least 80 characters.",
     "tradeoff": "New diary films earn 15 XP instead of the usual 20. Your strength is sharing.",
@@ -56,11 +50,7 @@
     "color": "#b49aff",
     "motto": "Commit to a bigger universe.",
     "description": "For patient explorers of sweeping stories, towering worlds and long running times.",
-    "preferredGenres": [
-      878,
-      28,
-      18
-    ],
+    "preferredGenres": [878, 28, 18],
     "discoveryLabel": "The empire's essential worlds",
     "perk": "40 XP for a new diary film with a running time of 140 minutes or more.",
     "tradeoff": "Films shorter than 90 minutes earn 10 XP. Mid-length films earn the usual 20.",
@@ -82,10 +72,7 @@
     "color": "#ffc86a",
     "motto": "Build something worth coming back to.",
     "description": "For the curator who connects films into a collection with a point of view.",
-    "preferredGenres": [
-      878,
-      28
-    ],
+    "preferredGenres": [878, 28],
     "discoveryLabel": "Built for your imagination",
     "perk": "45 XP for a new collection containing at least 3 different films.",
     "tradeoff": "New diary films earn 15 XP instead of 20. Collections are your strongest route.",
@@ -107,11 +94,7 @@
     "color": "#83ddd0",
     "motto": "There is always another world to discover.",
     "description": "For lovers of fantasy, animation and adventures that make the everyday disappear.",
-    "preferredGenres": [
-      14,
-      12,
-      16
-    ],
+    "preferredGenres": [14, 12, 16],
     "discoveryLabel": "A little movie magic",
     "perk": "35 XP for a new fantasy, adventure or animated film in your diary.",
     "tradeoff": "Diary films outside those genres earn 10 XP. Follow a little wonder.",
@@ -133,11 +116,7 @@
     "color": "#a5ed9e",
     "motto": "Expect the unexpected. Try something different.",
     "description": "For curious viewers who would rather take a chance than stay in one lane.",
-    "preferredGenres": [
-      35,
-      53,
-      18
-    ],
+    "preferredGenres": [35, 53, 18],
     "discoveryLabel": "The beautifully unexpected",
     "perk": "A new diary film earns 10–40 XP. Each film's result is fixed for your account.",
     "tradeoff": "Some films earn less than the usual 20 XP. Reloading or switching characters cannot reroll a reward.",

@@ -44,5 +44,10 @@ yarn-error.log*
 # OS metadata
 .DS_Store
 
-# Keep the credential-free configuration template
+# Reproducible browser build outputs
+/public/cinema/generated/
+/public/cinema/*.html
+/src/cinema/scripts/profile-look.js
+
+# Public configuration template contains no secrets.
 !.env.example
