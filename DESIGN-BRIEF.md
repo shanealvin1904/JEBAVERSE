@@ -20,6 +20,8 @@ Motion must preserve alignment, stop when paused or in the background, and respe
 
 Lower-page poster rows use aligned tops and consistent title space. Keep character artwork within its allocated space on phones, and align the footer logo, credit and controls to the same content width as the homepage.
 
+For further refinements, improve the current design rather than replacing it. Retain the framing, red/black palette, typefaces, section order and menu. Prioritize readable review text, aligned mobile headings, generous touch targets, clear focus/selection states and restrained animation. Page content should change only after the typography curtain covers it. New effects must obey the existing pause and reduced-motion controls.
+
 ## Continuity
 
 Preserve the existing public Site, authenticated backend, storage bindings, accounts, custom images, character progress and reviews. Keep credentials on the server. Maintain account isolation and server checks for every earned unlock. Preview/sample accounts are local test data and must not be published as real community activity.
