@@ -11,21 +11,24 @@ function renderEmailLink() {
   host.innerHTML = `<section class="auth-panel security-step"><div class="eyebrow">ACCOUNT SECURITY</div><h2>${verify ? 'Confirm your email.' : 'Choose a new password.'}</h2><p>${verify ? 'Confirm this address belongs to you. This does not sign you in or change your password.' : 'Your other sessions and device PINs will be signed out after this change.'}</p><form id="emailLinkForm">${verify ? '' : passwordField('New password', true) + '<label for="emailPasswordConfirm">Confirm new password</label><input id="emailPasswordConfirm" type="password" autocomplete="new-password" required minlength="15" maxlength="128">'}<button class="continue" type="submit">${verify ? 'Verify my email' : 'Save new password'}</button><p id="emailLinkStatus" role="status"></p></form><button type="button" onclick="leaveEmailFlow()">Back to login</button></section>`;
   document.querySelector('#emailLinkForm').onsubmit = async (event) => {
     event.preventDefault();
-    const status = document.querySelector('#emailLinkStatus');
+    const form = event.currentTarget;
+    const status = form.querySelector('#emailLinkStatus');
     const button = event.submitter;
     if (
       !verify &&
-      document.querySelector('#authPassword').value !==
-        document.querySelector('#emailPasswordConfirm').value
+      form.querySelector('#authPassword').value !==
+        form.querySelector('#emailPasswordConfirm').value
     ) {
       status.textContent = 'The two passwords must match.';
       return;
     }
-    button.disabled = true;
+    const action = beginLoginAction(form);
+    if (!action) return;
     try {
       const body = { token: emailLinkToken };
-      if (!verify) body.password = document.querySelector('#authPassword').value;
+      if (!verify) body.password = form.querySelector('#authPassword').value;
       const data = await loginAPI(verify ? 'verify-email' : 'reset-password', body);
+      if (!currentLoginAction(action)) return;
       emailLinkToken = '';
       if (!verify) {
         user = null;
@@ -35,8 +38,9 @@ function renderEmailLink() {
         button.hidden = true;
       }
     } catch (err) {
-      status.textContent = err.message;
-      button.disabled = false;
+      if (currentLoginAction(action)) status.textContent = err.message;
+    } finally {
+      finishLoginAction(action);
     }
   };
 }
@@ -66,6 +70,7 @@ function renderRecoveryChoice() {
       });
       status.textContent = data.message;
     } catch (err) {
+      if (!status.isConnected) return;
       status.textContent = err.message;
       event.submitter.disabled = false;
     }
@@ -76,14 +81,16 @@ function showSignupVerification() {
   host.innerHTML =
     '<section class="auth-panel security-step"><div class="eyebrow">ACCOUNT SECURITY</div><h2>Keep a way back in.</h2><p>Verify your email to enable password reset messages. You can finish this later in Account → Security.</p><button id="signupVerifyEmail" class="continue">Send verification email</button><p id="signupVerifyStatus" role="status"></p><button onclick="showPinSetup()">Continue setting up my account</button></section>';
   document.querySelector('#signupVerifyEmail').onclick = async (event) => {
-    event.currentTarget.disabled = true;
+    const button = event.currentTarget;
+    button.disabled = true;
     const status = document.querySelector('#signupVerifyStatus');
     try {
       const data = await loginAPI('request-verification', {});
       status.textContent = data.message || 'This email is already verified.';
     } catch (err) {
+      if (!status.isConnected) return;
       status.textContent = err.message;
-      event.target.disabled = false;
+      button.disabled = false;
     }
   };
 }

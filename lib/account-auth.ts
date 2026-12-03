@@ -275,6 +275,18 @@ export async function handleAccount(req: Request, db: any, external: () => Promi
     if (req.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json')
       return response(req, { error: 'JSON required.' }, 415);
     const { body } = await readJSON(req, 8192);
+    const expectedAccount = req.headers.get('x-jebaverse-account');
+    if (
+      expectedAccount &&
+      ['link', 'change-password', 'pin-setup', 'logout-all'].includes(action)
+    ) {
+      const identity = await accountUser(req, db, external, now);
+      if (!identity || identity.userId !== expectedAccount)
+        throw new AccountError(
+          'Your account changed. Reload before saving security settings.',
+          409,
+        );
+    }
     const ip = req.headers.get('cf-connecting-ip') || 'local-preview';
     if (action === 'logout' || action === 'lock') {
       const names = cookieNames(req),

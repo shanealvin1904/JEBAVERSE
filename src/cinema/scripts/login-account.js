@@ -1,16 +1,57 @@
 let pendingRecoveryCode = '',
   pinDevice = null,
   pinMode = false;
+let activeLoginAction = null;
+function beginLoginAction(root) {
+  if (activeLoginAction || !root?.isConnected) return null;
+  const controls = [...host.querySelectorAll('button,input,select,textarea')].map((node) => ({
+    node,
+    disabled: node.disabled,
+  }));
+  controls.forEach(({ node }) => {
+    node.disabled = true;
+  });
+  const action = { root, controls };
+  activeLoginAction = action;
+  return action;
+}
+function currentLoginAction(action) {
+  return activeLoginAction === action && action.root.isConnected && host.contains(action.root);
+}
+function finishLoginAction(action) {
+  if (activeLoginAction !== action) return;
+  activeLoginAction = null;
+  action.controls.forEach(({ node, disabled }) => {
+    if (node.isConnected) node.disabled = disabled;
+  });
+}
+async function loginJSON(path, options = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 25000);
+  try {
+    const response = await fetch('/api/' + path, { ...options, signal: controller.signal });
+    const data = await response.json().catch((error) => {
+      if (error.name === 'AbortError') throw error;
+      throw Error('Account access is temporarily unavailable. Please try again.');
+    });
+    if (!response.ok) throw Error(data.error || 'Please try again.');
+    return data;
+  } catch (error) {
+    if (error.name === 'AbortError')
+      throw Error(
+        'The request took too long. Please try again. If you just created an account, try logging in.',
+      );
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
 async function loginAPI(action, body) {
-  const response = await fetch('/api/auth/' + action, {
+  const data = await loginJSON('auth/' + action, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   });
-  const data = await response.json().catch(() => {
-    throw Error('Account access is temporarily unavailable. Please try again.');
-  });
-  if (!response.ok) throw Error(data.error || 'Please try again.');
   if (
     [
       'signup',
@@ -88,47 +129,54 @@ function togglePinMode() {
 }
 async function submitNativeAuth(event) {
   event.preventDefault();
+  const form = event.currentTarget;
+  const action = beginLoginAction(form);
+  if (!action) return;
   error.textContent = '';
   const button = event.submitter,
-    oldLabel = button.innerHTML;
-  button.disabled = true;
+    oldLabel = button.innerHTML,
+    panel = form.closest('.auth-panel'),
+    message = form.querySelector('#nativeError'),
+    password = form.querySelector('#authPassword,#authPin');
   button.textContent = 'Please wait…';
-  document.querySelector('.auth-panel').setAttribute('aria-busy', 'true');
+  panel.setAttribute('aria-busy', 'true');
   try {
     const create = intent === 'create',
       recover = intent === 'recover',
       pin = pinMode && !create && !recover && pinDevice?.available;
     const body = pin
-      ? { pin: document.querySelector('#authPin').value }
-      : { password: document.querySelector('#authPassword').value };
+      ? { pin: form.querySelector('#authPin').value }
+      : { password: form.querySelector('#authPassword').value };
     if (!pin) {
       if (create) {
-        body.email = document.querySelector('#authEmail').value;
-        body.username = document.querySelector('#authUsername').value;
-      } else body.identifier = document.querySelector('#authIdentifier').value;
-      if (recover) body.recoveryCode = document.querySelector('#recoveryCode').value.trim();
+        body.email = form.querySelector('#authEmail').value;
+        body.username = form.querySelector('#authUsername').value;
+      } else body.identifier = form.querySelector('#authIdentifier').value;
+      if (recover) body.recoveryCode = form.querySelector('#recoveryCode').value.trim();
     }
     const data = await loginAPI(
       pin ? 'pin-login' : recover ? 'recover' : create ? 'signup' : 'login',
       body,
     );
-    document.querySelector('#authPassword,#authPin').value = '';
+    if (!currentLoginAction(action)) return;
+    password.value = '';
     if (recover) {
       user = null;
       showLoginRecovery(data.recoveryCode, true);
       return;
     }
-    const r = await fetch('/api/me', { cache: 'no-store' }),
-      d = await r.json();
-    if (!r.ok || !d.user) throw Error('Your account was saved. Please log in to continue.');
+    const d = await loginJSON('me', { cache: 'no-store' });
+    if (!currentLoginAction(action)) return;
+    if (!d.user) throw Error('Your account was saved. Please log in to continue.');
     user = d.user;
     if (data.recoveryCode) showLoginRecovery(data.recoveryCode, false);
     else continueAccount();
   } catch (e) {
-    document.querySelector('#nativeError').textContent = e.message;
-    button.disabled = false;
+    if (currentLoginAction(action)) message.textContent = e.message;
+  } finally {
     button.innerHTML = oldLabel;
-    document.querySelector('.auth-panel').removeAttribute('aria-busy');
+    panel.removeAttribute('aria-busy');
+    finishLoginAction(action);
   }
 }
 function showLoginRecovery(code, reset) {
@@ -154,9 +202,7 @@ async function copyLoginRecovery() {
 function finishLoginRecovery(reset) {
   pendingRecoveryCode = '';
   if (reset) {
-    intent = 'login';
-    pinMode = false;
-    renderWelcome();
+    leaveEmailFlow();
   } else if (authEmailEnabled) showSignupVerification();
   else showPinSetup();
 }
@@ -166,21 +212,26 @@ function showPinSetup() {
     '<section class="auth-panel security-step"><div class="eyebrow">OPTIONAL / THIS DEVICE ONLY</div><h2>A quicker way to log in.</h2><p>Set a 6-digit PIN for quick access on this private device. You’ll still use your password on new browsers.</p><form id="pinSetupForm"><label for="pinPassword">Confirm your account password</label><input id="pinPassword" type="password" autocomplete="current-password" required maxlength="128"><label for="newPin">Choose a 6-digit PIN</label><input id="newPin" class="pin-entry" type="password" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="off" required><label for="confirmPin">Confirm PIN</label><input id="confirmPin" type="password" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" autocomplete="off" required><p class="auth-form-note">Use a private device. PIN access expires in 30 days and locks after 5 failed attempts. Signing out forgets the device; “Lock with PIN” keeps it ready.</p><button class="continue" type="submit">Save PIN & choose character </button><p id="pinSetupError" class="form-error" role="alert"></p></form><button class="back-account" onclick="renderCharacters()">Skip for now </button></section>';
   document.querySelector('#pinSetupForm').onsubmit = async (e) => {
     e.preventDefault();
-    const pin = document.querySelector('#newPin').value;
-    if (pin !== document.querySelector('#confirmPin').value) {
-      document.querySelector('#pinSetupError').textContent = 'The two PINs must match.';
+    const form = e.currentTarget;
+    const pin = form.querySelector('#newPin').value;
+    const status = form.querySelector('#pinSetupError');
+    if (pin !== form.querySelector('#confirmPin').value) {
+      status.textContent = 'The two PINs must match.';
       return;
     }
-    e.submitter.disabled = true;
+    const action = beginLoginAction(form);
+    if (!action) return;
     try {
       await loginAPI('pin-setup', {
         pin,
-        currentPassword: document.querySelector('#pinPassword').value,
+        currentPassword: form.querySelector('#pinPassword').value,
       });
+      if (!currentLoginAction(action)) return;
       renderCharacters();
     } catch (err) {
-      document.querySelector('#pinSetupError').textContent = err.message;
-      e.submitter.disabled = false;
+      if (currentLoginAction(action)) status.textContent = err.message;
+    } finally {
+      finishLoginAction(action);
     }
   };
 }
@@ -193,14 +244,19 @@ function continueAccount() {
   else renderCharacters();
 }
 async function switchLoginAccount() {
+  const action = beginLoginAction(document.querySelector('.current-session'));
+  if (!action) return;
   try {
     await loginAPI('logout', {});
+    if (!currentLoginAction(action)) return;
     user = null;
     pinDevice = null;
     pinMode = false;
     intent = 'login';
     renderWelcome();
   } catch (e) {
-    error.textContent = e.message;
+    if (currentLoginAction(action)) error.textContent = e.message;
+  } finally {
+    finishLoginAction(action);
   }
 }

@@ -1,6 +1,6 @@
 # Account and content security
 
-Passwords are salted with native scrypt. Session, device and recovery credentials are stored as hashes. Production session cookies use Secure, HttpOnly, SameSite=Lax and the __Host prefix. Changing or recovering a password revokes old access; PIN setup requires password confirmation and failed attempts lock the device. Write endpoints check origin and ownership on the server.
+Passwords are salted with native scrypt. Session, device and recovery credentials are stored as hashes. Production session cookies use Secure, HttpOnly, SameSite=Lax and the __Host prefix. Changing or recovering a password revokes old access; PIN setup requires password confirmation and failed attempts lock the device. Write endpoints check origin and ownership on the server. Account security changes carry the original account identifier; the server rejects a request if the signed-in account changed before it arrived. Login and security dialogs ignore responses belonging to a replaced form, and sign-in requests have a bounded wait.
 
 ## Collection and HTML boundaries
 

@@ -46,6 +46,8 @@ Use Node 22.13+ and the Sites dependency/build helpers. Run `npm run dev` for lo
 
 ## Verification
 
+The regression suite also covers slow or repeated sign-in submissions, replaced security dialogs, optional email/PIN outages, account changes during security requests and missing saved-film references. Run `npm test` for all isolated test files; HTTP tests below require the local Worker directly rather than a metadata-fixture proxy.
+
 - `node tests/accounts.mjs`: password hashes, sessions, account linking, recovery, rate limits and isolation with real SQLite/native crypto.
 - `node tests/accounts-http.mjs`: end-to-end native signup/login and authorization on a disposable local Worker.
 - `node tests/stories.mjs`: daily branches, missed days, task milestones, character reward ownership and owner report privacy.
@@ -114,7 +116,7 @@ Verification added:
 - `node tests/profile-image-sources.mjs`: device/TMDB switching, verified movie/person images, independent picture/backdrop saves, account isolation and origin checks.
 - `PROFILE_UPLOAD_FIXTURE=/absolute/path/to/a/cropped-square.jpg node tests/profile-image-sources-http.mjs`: real local Worker TMDB selection and real R2 upload/read/switching; use disposable local data with cached TMDB fixture metadata.
 - `node tests/review-composer.mjs`: typed-draft preservation, untouched saved-review loading, stale/detached lookup rejection and changed-image payloads.
-- `node tests/kinetic-motion.mjs`: bounded letter movement, one settling frame loop, return to rest, pause, reduced motion and offscreen behavior.
+- `node tests/interactive-motion.mjs`: bounded poster depth, one settling frame loop, pause/reduced motion, detached cards and pointer handoff.
 - `node tests/customization.mjs`: independent review artwork, ownership/rank/image validation, profile settings and privacy, account-owned image storage, file bounds, cleanup and failure preservation.
 - `PROFILE_UPLOAD_FIXTURE=/absolute/path/to/a/cropped-square.jpg node tests/customization-http.mjs`: full local Worker profile/review authentication and real local R2 upload/read/replacement/removal. Use only a disposable local database and an image resized by the profile editor; The Batman metadata must be available through TMDB or a local cache. Without the image variable it runs text/profile authorization checks.
 - `node tests/page-transitions.mjs`: latest navigation, pause/reduced-motion behavior and background cleanup.

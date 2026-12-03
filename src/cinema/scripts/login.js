@@ -3,6 +3,7 @@ let selected = 'batman',
   characters = [],
   intent = new URLSearchParams(location.search).get('intent') || 'create',
   loginMotion = true;
+let onboardingRequest = 0;
 const host = document.querySelector('#onboardingContent'),
   error = document.querySelector('#error'),
   motion = document.querySelector('#motion');
@@ -134,61 +135,64 @@ function choose(id) {
 }
 async function confirmCharacter() {
   const button = document.querySelector('#continue');
-  button.disabled = true;
-  error.textContent = '';
+  if (!user || !button) return;
   const name = document.querySelector('#characterName')?.value.trim() || user.name;
   if (!name) {
     error.textContent = 'Choose a screen name before entering.';
-    button.disabled = false;
     return;
   }
+  const action = beginLoginAction(button);
+  if (!action) return;
+  const character = selected;
+  const owner = user.id;
+  error.textContent = '';
   try {
-    const response = await fetch('/api/character', {
+    await loginJSON('character', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ character: selected, name }),
+      headers: {
+        'Content-Type': 'application/json',
+        ...(owner ? { 'X-Jebaverse-Account': owner } : {}),
+      },
+      body: JSON.stringify({ character, name }),
     });
-    const data = await response.json();
-    if (!response.ok) throw Error(data.error || 'Could not save your character.');
+    if (!currentLoginAction(action)) return;
     try {
       sessionStorage.removeItem('jebaverse-pending-name');
-      localStorage.setItem('jebaverse-character', selected);
+      localStorage.setItem('jebaverse-character', character);
     } catch {}
     window.JebaReturn.enter();
   } catch (e) {
-    error.textContent = e.message;
-    button.disabled = false;
+    if (currentLoginAction(action)) error.textContent = e.message;
+  } finally {
+    finishLoginAction(action);
   }
 }
 async function startOnboarding() {
+  const request = ++onboardingRequest;
   if (emailFlow === 'verify' || emailFlow === 'reset') {
     renderEmailLink();
     return;
   }
   try {
-    const [accountResponse, catalogResponse, deviceResponse, emailResponse] = await Promise.all([
-      fetch('/api/me', { cache: 'no-store' }),
-      fetch('/api/characters'),
-      fetch('/api/auth/device', { cache: 'no-store' }),
-      fetch('/api/auth/email-options', { cache: 'no-store' }).catch(() => null),
+    const [accountData, catalog, device, emailOptions] = await Promise.all([
+      loginJSON('me', { cache: 'no-store' }),
+      loginJSON('characters'),
+      loginJSON('auth/device', { cache: 'no-store' }).catch(() => null),
+      loginJSON('auth/email-options', { cache: 'no-store' }).catch(() => null),
     ]);
-    if (!accountResponse.ok || !catalogResponse.ok)
-      throw Error('Account access is temporarily unavailable. Please try again.');
-    const accountData = await accountResponse.json(),
-      catalog = await catalogResponse.json();
-    authEmailEnabled = !!(emailResponse?.ok && (await emailResponse.json()).enabled);
+    if (request !== onboardingRequest) return;
+    authEmailEnabled = emailOptions?.enabled === true;
     user = accountData.user;
     characters = catalog.characters;
-    if (deviceResponse.ok) {
-      pinDevice = await deviceResponse.json();
-      pinMode = !!pinDevice.available && intent === 'login';
-    }
+    pinDevice = device;
+    pinMode = !!device?.available && intent === 'login';
     if (!Array.isArray(characters) || characters.length !== 6)
       throw Error('Character selection is unavailable. Please try again.');
     if (new URLSearchParams(location.search).get('step') === 'character' && user)
       renderCharacters();
     else renderWelcome();
   } catch (e) {
+    if (request !== onboardingRequest) return;
     host.innerHTML =
       '<h1>Your story<br><em>is still here.</em></h1><p>We could not reach the account service.</p><button class="continue" onclick="startOnboarding()">Try again </button>';
     error.textContent = e.message;

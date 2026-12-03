@@ -14,14 +14,15 @@ navs.push(['account', '◎', 'Your account']);
 const localSnapshot = JSON.parse(JSON.stringify(state));
 async function api(path, body, expectedOwner = account?.id) {
   const auth = path.startsWith('auth/');
-  if (!auth && expectedOwner && account?.id !== expectedOwner)
+  const accountBound = !auth || /^auth\/(link|change-password|pin-setup|logout-all)$/.test(path);
+  if (accountBound && expectedOwner && account?.id !== expectedOwner)
     throw Error('Your account changed. Reload before saving.');
   const controller = new AbortController(),
     timer = setTimeout(() => controller.abort(), 25000);
   try {
     const headers = {
       ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
-      ...(!auth && expectedOwner ? { 'X-Jebaverse-Account': expectedOwner } : {}),
+      ...(accountBound && expectedOwner ? { 'X-Jebaverse-Account': expectedOwner } : {}),
     };
     const r = await fetch('/api/' + path, {
       method: body === undefined ? 'GET' : 'POST',
@@ -32,7 +33,7 @@ async function api(path, body, expectedOwner = account?.id) {
     const data = await r.json().catch(() => {
       throw Error('The service is temporarily unavailable. Please try again.');
     });
-    if (!auth && expectedOwner && account?.id !== expectedOwner)
+    if (accountBound && expectedOwner && account?.id !== expectedOwner)
       throw Error('Your account changed. Reload before saving.');
     if (!r.ok) {
       if (r.status === 401) {

@@ -355,7 +355,12 @@ function deleteEntry(id) {
   toast('Entry deleted');
 }
 function shuffle() {
-  const pool = state.watch.length ? state.watch : films.map((f) => f.id);
+  const available = state.watch.filter((id) => films[id]);
+  const pool = available.length ? available : films.filter(Boolean).map((f) => f.id);
+  if (!pool.length) {
+    toast('No films are available yet. Try searching for a film.');
+    return;
+  }
   detail(pool[Math.floor(Math.random() * pool.length)]);
 }
 function newList() {

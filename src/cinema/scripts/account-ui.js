@@ -31,19 +31,25 @@ function configurePassword() {
   );
   document.querySelector('#passwordSetup').onsubmit = async (event) => {
     event.preventDefault();
+    const form = event.currentTarget;
+    const owner = account?.id;
+    const current = () =>
+      form.isConnected && dialog.open && dialog.contains(form) && account?.id === owner;
     event.submitter.disabled = true;
     try {
-      const body = { password: document.querySelector('#setupPassword').value };
-      if (native) body.currentPassword = document.querySelector('#currentPassword').value;
+      const body = { password: form.querySelector('#setupPassword').value };
+      if (native) body.currentPassword = form.querySelector('#currentPassword').value;
       else {
-        body.email = document.querySelector('#setupEmail').value;
-        body.username = document.querySelector('#setupUsername').value;
+        body.email = form.querySelector('#setupEmail').value;
+        body.username = form.querySelector('#setupUsername').value;
       }
-      const data = await api('auth/' + (native ? 'change-password' : 'link'), body);
-      document.querySelector('#setupPassword').value = '';
+      const data = await api('auth/' + (native ? 'change-password' : 'link'), body, owner);
+      if (!current()) return;
+      form.querySelector('#setupPassword').value = '';
       accountRecoveryDialog(data.recoveryCode);
     } catch (error) {
-      document.querySelector('#setupError').textContent = error.message;
+      if (!current()) return;
+      form.querySelector('#setupError').textContent = error.message;
       event.submitter.disabled = false;
     }
   };
@@ -83,22 +89,32 @@ function configurePin() {
   );
   document.querySelector('#devicePinForm').onsubmit = async (e) => {
     e.preventDefault();
-    const pin = document.querySelector('#devicePin').value;
-    if (pin !== document.querySelector('#devicePinConfirm').value) {
-      document.querySelector('#devicePinError').textContent = 'The PINs must match.';
+    const form = e.currentTarget;
+    const owner = account?.id;
+    const current = () =>
+      form.isConnected && dialog.open && dialog.contains(form) && account?.id === owner;
+    const pin = form.querySelector('#devicePin').value;
+    if (pin !== form.querySelector('#devicePinConfirm').value) {
+      form.querySelector('#devicePinError').textContent = 'The PINs must match.';
       return;
     }
     e.submitter.disabled = true;
     try {
-      await api('auth/pin-setup', {
-        pin,
-        currentPassword: document.querySelector('#devicePassword').value,
-      });
+      await api(
+        'auth/pin-setup',
+        {
+          pin,
+          currentPassword: form.querySelector('#devicePassword').value,
+        },
+        owner,
+      );
+      if (!current()) return;
       dialog.close();
       toast('Your device PIN is ready');
       renderAccount();
     } catch (err) {
-      document.querySelector('#devicePinError').textContent = err.message;
+      if (!current()) return;
+      form.querySelector('#devicePinError').textContent = err.message;
       e.submitter.disabled = false;
     }
   };
@@ -109,14 +125,24 @@ function signOutEverywhere() {
   );
   document.querySelector('#revokeForm').onsubmit = async (e) => {
     e.preventDefault();
+    const form = e.currentTarget;
+    const owner = account?.id;
+    const current = () =>
+      form.isConnected && dialog.open && dialog.contains(form) && account?.id === owner;
     e.submitter.disabled = true;
     try {
-      await api('auth/logout-all', {
-        currentPassword: document.querySelector('#revokePassword').value,
-      });
+      await api(
+        'auth/logout-all',
+        {
+          currentPassword: form.querySelector('#revokePassword').value,
+        },
+        owner,
+      );
+      if (!current()) return;
       location.href = '/cinema/login.html?intent=login';
     } catch (err) {
-      document.querySelector('#revokeError').textContent = err.message;
+      if (!current()) return;
+      form.querySelector('#revokeError').textContent = err.message;
       e.submitter.disabled = false;
     }
   };

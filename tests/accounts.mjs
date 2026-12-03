@@ -92,6 +92,18 @@ let identity = await auth.accountUser(
 assert.equal(identity.userId, stored.user_id);
 assert.equal(identity.authMethod, 'password');
 assert.equal(identity.emailVerified, false);
+const securityBefore = JSON.stringify(sql.prepare('SELECT * FROM account_credentials').all());
+for (const action of ['change-password', 'pin-setup', 'logout-all', 'link']) {
+  const request = req(action, { currentPassword: password, password, pin: '185739' }, one.cookie);
+  request.headers.set('X-Jebaverse-Account', 'a-different-account');
+  const response = await auth.handleAccount(request, db, never);
+  assert.equal(response.status, 409, action + ' rejects an account changed in another tab');
+}
+assert.equal(
+  JSON.stringify(sql.prepare('SELECT * FROM account_credentials').all()),
+  securityBefore,
+);
+
 assert.equal(
   (await call('signup', { email: 'other@gmail.com', username: 'FILM_FAN', password })).status,
   409,
