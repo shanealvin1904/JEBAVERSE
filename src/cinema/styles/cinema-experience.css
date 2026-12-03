@@ -2297,3 +2297,403 @@ body.cinema-edition.page-asleep
     transition: none !important;
   }
 }
+
+/* Story and editing surfaces share the cinema shell's palette.
+   Profile artwork, preview accents and color swatches remain personal choices. */
+body.cinema-edition {
+  --cinema-surface: #101212;
+  --cinema-ink: #100a08;
+  --cinema-surface-raised: #191b1b;
+  --cinema-border: #ffffff24;
+  --cinema-accent-wash: color-mix(in srgb, var(--ref-red) 5%, transparent);
+}
+body.cinema-edition :is(.story-simple, .epilogue-experience) {
+  --character-accent: var(--ref-red) !important;
+  --ep-accent: var(--ref-red) !important;
+  color: var(--ref-paper);
+}
+body.cinema-edition .story-simple :is(.chapter-panel, .development-card, .ref-companion) {
+  --character-accent: var(--ref-red) !important;
+}
+body.cinema-edition :is(.ep-cinema, .story-simple .chapter-panel) {
+  background: var(--cinema-surface);
+  border: 1px solid var(--cinema-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+body.cinema-edition .ep-stage {
+  background: var(--cinema-surface);
+  border-color: var(--cinema-border);
+}
+body.cinema-edition .ep-world > rect:first-of-type {
+  fill: var(--cinema-surface);
+}
+body.cinema-edition .ep-world :is([fill='#101e2b'], [fill='#0a1420']) {
+  fill: var(--cinema-surface-raised);
+}
+body.cinema-edition .ep-skyline {
+  fill: var(--cinema-surface-raised);
+}
+body.cinema-edition .story-simple .chapter-illustration {
+  background: radial-gradient(ellipse at center, var(--cinema-accent-wash), transparent 72%);
+  border-color: var(--cinema-border);
+}
+body.cinema-edition .story-simple .chapter-illustration > img {
+  border-color: var(--cinema-border);
+}
+body.cinema-edition .story-simple :is(.chapter-orbit, .chapter-orbit::before) {
+  border-color: color-mix(in srgb, var(--ref-red) 20%, transparent);
+}
+body.cinema-edition
+  :is(.story-simple, .epilogue-experience)
+  :is(
+    .simple-story-prose,
+    .character-dialogue p,
+    .chapter-quote,
+    .story-chosen p,
+    .chapter-task p,
+    .chapter-resolution p,
+    .ep-caption p
+  ) {
+  color: var(--ref-paper);
+}
+body.cinema-edition
+  :is(.story-simple, .epilogue-experience)
+  :is(
+    .simple-story-heading p,
+    .chapter-hint,
+    .simple-story-recap,
+    .cinema-episode-heading span,
+    .cinema-episode-heading b,
+    .simple-story-bottom > span,
+    .story-extra p,
+    .story-timeline p,
+    .story-timeline span,
+    .next-artwork p,
+    .development-top p,
+    .development-next > span,
+    .development-traits > div > span,
+    .earned-feature p,
+    .ep-topline p,
+    .ep-scene-count,
+    .ep-finish > span,
+    .ep-footnote
+  ) {
+  color: var(--ref-muted);
+}
+body.cinema-edition
+  .story-simple
+  :is(
+    .chapter-reading > .eyebrow,
+    .character-dialogue > span,
+    .story-step-label,
+    .story-chosen > span,
+    .previously-on small,
+    .next-artwork .eyebrow,
+    .development-road .current,
+    .development-top .eyebrow
+  ) {
+  color: var(--ref-red);
+}
+body.cinema-edition
+  .story-simple
+  :is(.chapter-task, .chapter-resolution, .previously-on, .story-extra, .earned-feature) {
+  background: var(--cinema-surface);
+  border: 1px solid var(--cinema-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+body.cinema-edition .story-simple .previously-on p {
+  color: var(--ref-paper);
+}
+body.cinema-edition .story-simple :is(.character-dialogue, .story-chosen) {
+  border-color: var(--ref-red);
+}
+body.cinema-edition .story-simple .next-artwork {
+  background: none;
+  border-color: var(--cinema-border);
+}
+body.cinema-edition .story-simple .development-road > span {
+  color: var(--ref-muted);
+  border-color: var(--cinema-border);
+}
+body.cinema-edition .story-simple .development-road b {
+  background: var(--cinema-surface);
+  border-color: var(--cinema-border);
+}
+body.cinema-edition .story-simple .development-road .reached {
+  color: var(--ref-paper);
+  border-color: var(--ref-red);
+}
+body.cinema-edition .story-simple .development-road .current b {
+  border-color: var(--ref-red);
+  color: var(--ref-red);
+  box-shadow: none;
+}
+body.cinema-edition .story-simple :is(.development-next strong, .development-traits b) {
+  color: var(--ref-paper);
+}
+body.cinema-edition .story-simple :is(.xp-track, .development-traits > div > div) {
+  background: var(--cinema-surface-raised);
+}
+body.cinema-edition .story-simple :is(.xp-track i, .development-traits i) {
+  background: var(--ref-red);
+}
+body.cinema-edition .story-simple .story-choices button {
+  background: transparent;
+  border-color: var(--cinema-border);
+}
+body.cinema-edition .story-simple .story-choices button strong {
+  color: var(--ref-paper);
+}
+body.cinema-edition .story-simple .story-choices button small {
+  color: var(--ref-muted);
+}
+body.cinema-edition .story-simple .story-choices button b {
+  color: var(--ref-red);
+}
+body.cinema-edition .story-simple .story-choices button:is(:hover, .chosen) {
+  background: var(--cinema-accent-wash);
+  border-color: var(--ref-red);
+}
+body.cinema-edition
+  :is(.story-simple, .epilogue-experience)
+  button:not(.primary):not(.companion-touch) {
+  color: var(--ref-paper);
+  background-color: transparent;
+  border-color: var(--cinema-border);
+  box-shadow: none;
+}
+body.cinema-edition
+  :is(.story-simple, .epilogue-experience)
+  button:not(.primary):not(.companion-touch):hover {
+  color: var(--ref-red);
+  border-color: var(--ref-red);
+}
+body.cinema-edition .ep-scenes button[aria-pressed='true'] {
+  color: var(--ref-red);
+}
+body.cinema-edition .ep-scenes button i {
+  background: var(--ref-red);
+  box-shadow: none;
+}
+body.cinema-edition .ep-scenes button {
+  color: var(--ref-muted);
+}
+body.cinema-edition :is(.story-simple, .epilogue-experience) .primary {
+  color: var(--cinema-ink);
+  background: var(--ref-red);
+  border-color: var(--ref-red);
+}
+body.cinema-edition :is(.story-simple, .epilogue-experience) :focus-visible {
+  outline-color: var(--ref-red);
+}
+
+/* Editor chrome follows the site; the profile preview still shows the chosen look. */
+body.cinema-edition dialog.kinetic-profile-editor,
+body.cinema-edition dialog.profile-tmdb-picker {
+  background: var(--cinema-surface);
+  color: var(--ref-paper);
+  border-color: var(--cinema-border);
+  scrollbar-color: var(--ref-muted) var(--cinema-surface);
+}
+body.cinema-edition
+  .kinetic-profile-editor
+  :is(
+    .profile-studio-heading,
+    .simple-profile-content,
+    .profile-designer-controls,
+    .profile-designer-tabs,
+    .profile-designer-footer,
+    .simple-profile-extra,
+    .simple-profile-media,
+    .simple-character-picker > div
+  ) {
+  background: var(--cinema-surface);
+  border-color: var(--cinema-border);
+}
+body.cinema-edition
+  .kinetic-profile-editor
+  :is(
+    .profile-studio-heading p,
+    .profile-sharing-note,
+    .designer-pane-caption p,
+    .simple-profile-extra > p,
+    .look-preset > small,
+    .profile-favorite-hint
+  ) {
+  color: var(--ref-muted);
+}
+body.cinema-edition
+  .kinetic-profile-editor
+  :is(
+    .simple-profile-looks h3,
+    .profile-editor-fields label,
+    .simple-profile-extra > summary,
+    .profile-image-source-grid h3,
+    legend
+  ) {
+  color: var(--ref-paper);
+}
+body.cinema-edition
+  .kinetic-profile-editor
+  :is(.simple-profile-extra > summary > span, .profile-studio-heading .eyebrow) {
+  color: var(--ref-red);
+}
+body.cinema-edition .kinetic-profile-editor :is(input, textarea, select) {
+  color: var(--ref-paper) !important;
+  background: var(--cinema-surface-raised) !important;
+  border-color: var(--cinema-border) !important;
+  font-size: 16px !important;
+  accent-color: var(--ref-red);
+}
+body.cinema-edition .kinetic-profile-editor :is(input, textarea, select):focus {
+  background: var(--cinema-surface-raised) !important;
+  border-color: var(--ref-red) !important;
+  outline-color: var(--ref-red);
+}
+body.cinema-edition
+  .kinetic-profile-editor
+  :is(
+    .look-preset,
+    .simple-photo-actions > button,
+    .simple-character-picker > summary,
+    .simple-character-picker > div > button,
+    .profile-avatar-tools button,
+    .profile-cover-tools button,
+    .profile-image-source-grid button,
+    .reset-profile-look,
+    .profile-designer-tabs > button
+  ) {
+  color: var(--ref-paper);
+  background: transparent;
+  border-color: var(--cinema-border);
+  box-shadow: none;
+}
+body.cinema-edition .kinetic-profile-editor .look-preset > i {
+  color: var(--ref-paper);
+}
+body.cinema-edition .kinetic-profile-editor .preset-neon > i {
+  color: transparent;
+  -webkit-text-stroke-color: var(--ref-paper);
+}
+body.cinema-edition
+  .kinetic-profile-editor
+  :is(
+    .look-preset,
+    .simple-photo-actions > button,
+    .simple-character-picker > summary,
+    .profile-image-source-grid button
+  ):hover,
+body.cinema-edition
+  .kinetic-profile-editor
+  :is(.look-preset[aria-pressed='true'], .profile-designer-tabs > button[aria-selected='true']) {
+  background: var(--cinema-accent-wash);
+  border-color: var(--ref-red);
+  color: var(--ref-red);
+}
+body.cinema-edition .kinetic-profile-editor .simple-profile-colors > button {
+  border-color: var(--cinema-surface);
+  outline-color: var(--cinema-border);
+}
+body.cinema-edition .kinetic-profile-editor .simple-profile-colors > button[aria-pressed='true'] {
+  outline-color: var(--ref-paper);
+}
+body.cinema-edition .kinetic-profile-editor .primary {
+  background: var(--ref-red);
+  color: var(--cinema-ink);
+  border-color: var(--ref-red);
+}
+body.cinema-edition .kinetic-profile-editor :focus-visible {
+  outline-color: var(--ref-red);
+}
+body.cinema-edition .profile-simple-preview .personal-profile {
+  background: var(--cinema-surface);
+}
+body.cinema-edition .profile-simple-preview .personal-profile-cover > div {
+  background:
+    linear-gradient(0deg, var(--cinema-surface), transparent 85%),
+    rgb(0 0 0 / var(--cover-dim, 0.55));
+}
+body.cinema-edition :is(dialog.profile-tmdb-picker, dialog.photo-crop-dialog) {
+  background: var(--cinema-surface);
+  border-color: var(--cinema-border);
+  color: var(--ref-paper);
+}
+body.cinema-edition .profile-tmdb-picker :is(.profile-tmdb-footer, .tmdb-unavailable-label) {
+  background: var(--cinema-surface);
+  border-color: var(--cinema-border);
+}
+body.cinema-edition .profile-tmdb-picker :is(.tmdb-back, .profile-tmdb-result > strong) {
+  color: var(--ref-paper);
+}
+body.cinema-edition
+  .profile-tmdb-picker
+  :is(.profile-tmdb-result > small, .profile-tmdb-option > small, .profile-tmdb-footer > span) {
+  color: var(--ref-muted);
+}
+body.cinema-edition .profile-tmdb-picker .profile-tmdb-shell > .eyebrow {
+  color: var(--ref-red);
+}
+body.cinema-edition .profile-tmdb-picker .profile-tmdb-option {
+  background: var(--cinema-surface-raised);
+  border-color: var(--cinema-border);
+}
+body.cinema-edition .profile-tmdb-picker .profile-tmdb-option[aria-pressed='true'] {
+  border-color: var(--ref-red);
+  box-shadow: 0 0 0 1px var(--ref-red);
+}
+body.cinema-edition .profile-tmdb-picker .profile-tmdb-option i {
+  background: var(--ref-red);
+  color: var(--cinema-ink);
+}
+body.cinema-edition dialog:has(.story-collection-grid) .vault-card {
+  --character-accent: var(--ref-red) !important;
+  background: var(--cinema-surface);
+  border: 1px solid var(--cinema-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+body.cinema-edition dialog:has(.story-collection-grid) .vault-preview {
+  background: var(--cinema-surface-raised);
+}
+body.cinema-edition dialog:has(.story-collection-grid) .vault-status {
+  background: var(--cinema-surface);
+  color: var(--ref-paper);
+  border-color: var(--cinema-border);
+}
+body.cinema-edition dialog:has(.story-collection-grid) .vault-description > small {
+  color: var(--ref-muted);
+}
+body.cinema-edition dialog:has(.story-collection-grid) .vault-description button {
+  color: var(--ref-paper);
+  background: transparent;
+  border-color: var(--cinema-border);
+}
+/* Keep profile cover textures and personal accents on a neutral cinema base. */
+body.cinema-edition .personal-profile-cover {
+  background:
+    radial-gradient(
+      ellipse at 80% 0,
+      color-mix(in srgb, var(--profile-accent) 25%, transparent),
+      transparent 60%
+    ),
+    linear-gradient(135deg, var(--cinema-surface-raised), var(--cinema-surface));
+}
+body.cinema-edition .cover-grid .personal-profile-cover {
+  background:
+    linear-gradient(90deg, #ffffff0c 1px, transparent 1px),
+    linear-gradient(#ffffff0c 1px, transparent 1px),
+    radial-gradient(
+      ellipse at 75% 20%,
+      color-mix(in srgb, var(--profile-accent) 22%, transparent),
+      var(--cinema-surface) 70%
+    );
+  background-size:
+    36px 36px,
+    36px 36px,
+    100% 100%;
+}
+body.cinema-edition .cover-noir .personal-profile-cover {
+  background: linear-gradient(125deg, #080909, #252727 48%, #101212);
+}
