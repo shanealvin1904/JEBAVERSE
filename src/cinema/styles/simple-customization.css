@@ -253,6 +253,172 @@ dialog.simple-profile-editor {
 .simple-profile-editor .reset-profile-look {
   margin: 0 0 20px;
 }
+
+/* Personal controls stay visible without turning the editor into a settings wall. */
+.profile-identity-strip,
+.profile-quick-controls {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #a9c8b61f;
+}
+.profile-identity-heading,
+.profile-quick-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.profile-identity-heading h3,
+.profile-quick-heading h3 {
+  margin: 0 0 4px;
+  font:
+    500 13px 'Space Grotesk',
+    sans-serif;
+  letter-spacing: -0.2px;
+}
+.profile-identity-heading p,
+.profile-quick-heading p {
+  margin: 0;
+  max-width: 390px;
+  font-size: 10px;
+  line-height: 1.55;
+  color: #799687;
+}
+.profile-identity-heading > span,
+.profile-quick-heading > span {
+  flex: 0 0 auto;
+  color: var(--cyan);
+  font:
+    8px ui-monospace,
+    monospace;
+  letter-spacing: 1.4px;
+}
+.profile-character-options {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+}
+.profile-character-options > button {
+  min-width: 0;
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 4px 7px;
+  border: 1px solid #a9c8b61f;
+  border-radius: 9px;
+  background: #aacabb05;
+  color: #acc8b5;
+  box-shadow: none;
+  transition:
+    transform 0.25s,
+    border-color 0.25s,
+    background 0.25s;
+}
+.profile-character-options > button:hover {
+  transform: translateY(-2px);
+  border-color: #a9c8b657;
+}
+.profile-character-options > button[aria-pressed='true'] {
+  border-color: var(--cyan);
+  background: #94fbe10d;
+  color: #dff8e9;
+  box-shadow: 0 0 0 1px #94fbe11a inset;
+}
+.profile-character-options img,
+.character-mark-follow {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #0b1820;
+  color: var(--cyan);
+  font:
+    500 18px 'Space Grotesk',
+    sans-serif;
+}
+.profile-character-options b {
+  overflow: hidden;
+  max-width: 100%;
+  font:
+    8px 'Space Grotesk',
+    sans-serif;
+  text-overflow: ellipsis;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+.profile-quick-group {
+  display: grid;
+  grid-template-columns: minmax(145px, 0.8fr) minmax(0, 1.2fr);
+  gap: 14px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid #a9c8b612;
+}
+.profile-quick-group:first-of-type {
+  border-top: 0;
+}
+.profile-quick-group b,
+.profile-quick-group small {
+  display: block;
+}
+.profile-quick-group b {
+  font:
+    10px 'Space Grotesk',
+    sans-serif;
+  color: #b1cbb9;
+}
+.profile-quick-group small {
+  margin-top: 3px;
+  font-size: 9px;
+  line-height: 1.45;
+  color: #759184;
+}
+.profile-quick-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.profile-quick-options > button {
+  min-width: 74px;
+  padding: 8px 10px;
+  border: 1px solid #a9c8b61f;
+  border-radius: 999px;
+  background: #aacabb05;
+  color: #9cb8a8;
+  box-shadow: none;
+  font:
+    9px 'Space Grotesk',
+    sans-serif;
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    background 0.2s;
+}
+.profile-quick-options > button:hover {
+  transform: translateY(-1px);
+  border-color: #a9c8b657;
+}
+.profile-quick-options > button[aria-pressed='true'] {
+  border-color: var(--cyan);
+  background: #94fbe10d;
+  color: #dcf6e7;
+}
+.simple-profile-editor .look-preset > small {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  color: #779585;
+  font-size: 8px;
+  line-height: 1.35;
+}
 /* The review draft, image choices and submit action share one form. */
 dialog.review-composer-dialog {
   width: min(740px, 94vw);
@@ -1110,5 +1276,18 @@ dialog.profile-tmdb-picker {
 @media (prefers-reduced-motion: reduce) {
   .profile-tmdb-result > img {
     transition: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-character-options {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .profile-quick-group {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .profile-quick-options {
+    justify-content: flex-start;
   }
 }

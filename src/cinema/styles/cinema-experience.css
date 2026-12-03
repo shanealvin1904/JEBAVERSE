@@ -2697,3 +2697,53 @@ body.cinema-edition .cover-grid .personal-profile-cover {
 body.cinema-edition .cover-noir .personal-profile-cover {
   background: linear-gradient(125deg, #080909, #252727 48%, #101212);
 }
+
+/* The expanded profile controls use the same neutral gallery shell as the editor. */
+body.cinema-edition .simple-profile-editor :is(.profile-identity-strip, .profile-quick-controls) {
+  border-color: var(--cinema-border);
+}
+body.cinema-edition
+  .simple-profile-editor
+  :is(.profile-identity-heading h3, .profile-quick-heading h3, .profile-quick-group b) {
+  color: var(--ref-paper);
+}
+body.cinema-edition
+  .simple-profile-editor
+  :is(.profile-identity-heading p, .profile-quick-heading p, .profile-quick-group small) {
+  color: var(--ref-muted);
+}
+body.cinema-edition
+  .simple-profile-editor
+  :is(.profile-character-options > button, .profile-quick-options > button) {
+  border-color: var(--cinema-border);
+  background: var(--cinema-surface-raised);
+  color: var(--ref-muted);
+}
+body.cinema-edition
+  .simple-profile-editor
+  :is(.profile-character-options > button:hover, .profile-quick-options > button:hover) {
+  border-color: var(--ref-red);
+  color: var(--ref-paper);
+}
+body.cinema-edition
+  .simple-profile-editor
+  :is(
+    .profile-character-options > button[aria-pressed='true'],
+    .profile-quick-options > button[aria-pressed='true']
+  ) {
+  border-color: var(--ref-red);
+  background: color-mix(in srgb, var(--ref-red) 12%, var(--cinema-surface-raised));
+  color: var(--ref-paper);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ref-red) 25%, transparent) inset;
+}
+body.cinema-edition
+  .simple-profile-editor
+  :is(.profile-identity-heading > span, .profile-quick-heading > span, .character-mark-follow) {
+  color: var(--ref-red);
+}
+body.cinema-edition .simple-profile-editor .profile-quick-group {
+  border-color: color-mix(in srgb, var(--cinema-border) 70%, transparent);
+}
+body.cinema-edition .simple-profile-editor .simple-profile-looks .look-preset > small {
+  color: var(--ref-muted);
+}

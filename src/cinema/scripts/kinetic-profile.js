@@ -94,6 +94,7 @@ let profileEditorTab = 'look',
   profilePreviewAnimation = null,
   profilePreviewGeneration = 0;
 const lookLabels = {
+  coverStyle: 'Cover treatment',
   typography: 'Typeface',
   nameStyle: 'Name treatment',
   titleScale: 'Name scale',
@@ -107,6 +108,47 @@ const lookLabels = {
   favoriteLayout: 'Favorite film arrangement',
 };
 const friendlyLook = (value) => value.replaceAll('-', ' ').replace(/^./, (c) => c.toUpperCase());
+const quickLookGroups = [
+  {
+    key: 'coverStyle',
+    label: 'Cover treatment',
+    note: 'Choose the surface behind your profile story.',
+    values: ['aurora', 'grid', 'noir'],
+  },
+  {
+    key: 'coverMotion',
+    label: 'Cover movement',
+    note: 'Set the pace of your profile cover.',
+    values: ['still', 'drift', 'breathe'],
+  },
+  {
+    key: 'avatarFrame',
+    label: 'Avatar frame',
+    note: 'Choose how your film identity is framed.',
+    values: ['clean', 'halo', 'orbit'],
+  },
+  {
+    key: 'reviewDensity',
+    label: 'Review rhythm',
+    note: 'Give your diary more air or more pace.',
+    values: ['comfortable', 'compact'],
+  },
+  {
+    key: 'favoriteLayout',
+    label: 'Favorite shelf',
+    note: 'Line up your essential films your way.',
+    values: ['row', 'stack'],
+  },
+  {
+    key: 'nameStyle',
+    label: 'Name finish',
+    note: 'Give your screen name a quieter or louder entrance.',
+    values: ['solid', 'outline', 'split'],
+  },
+];
+function quickLookGroup(group, a) {
+  return `<section class="profile-quick-group"><div><b>${group.label}</b><small>${group.note}</small></div><div class="profile-quick-options" role="group" aria-label="${group.label}">${group.values.map((value) => `<button type="button" data-quick-look-key="${group.key}" data-quick-look-value="${value}" aria-pressed="${a[group.key] === value}" onclick="chooseQuickProfileLook('${group.key}','${value}')">${friendlyLook(value)}</button>`).join('')}</div></section>`;
+}
 function lookSelect(key, a) {
   return `<label>${lookLabels[key]}<select data-look-key="${key}">${lookDefinition.enums[key].map((v) => `<option value="${v}" ${a[key] === v ? 'selected' : ''}>${friendlyLook(v)}</option>`).join('')}</select></label>`;
 }
@@ -174,7 +216,7 @@ openProfileCustomizer = function (keepDraft = false) {
     Object.entries(lookPresets)
       .map(
         ([id, p]) =>
-          `<button type="button" class="look-preset preset-${id}" onclick="chooseProfileLook('${id}')"><i aria-hidden="true">Aa</i><b>${p.label}</b></button>`,
+          `<button type="button" class="look-preset preset-${id}" aria-pressed="${a.accent === p.accent && a.coverStyle === p.coverStyle && a.typography === p.typography}" onclick="chooseProfileLook('${id}')"><i aria-hidden="true">Aa</i><b>${p.label}</b><small>${p.note}</small></button>`,
       )
       .join('') +
     '</div><div class="simple-profile-colors" role="group" aria-label="Profile accent color">' +
@@ -185,6 +227,24 @@ openProfileCustomizer = function (keepDraft = false) {
       )
       .join('') +
     '</div>';
+  const identity = document.createElement('section');
+  identity.className = 'profile-identity-strip';
+  identity.innerHTML =
+    '<div class="profile-identity-heading"><div><h3>Story identity</h3><p>Pick the character mark that signs your profile. Your story progress stays unchanged.</p></div><span aria-hidden="true">✦</span></div><div class="profile-character-options" role="group" aria-label="Profile character mark"><button type="button" data-character-mark="follow" aria-pressed="' +
+    String(a.avatarCharacter === 'follow') +
+    '" onclick="chooseSimpleProfileCharacter(\'follow\')"><span class="character-mark-follow">J</span><b>Story character</b></button>' +
+    profileCharacters
+      .map(
+        (id) =>
+          `<button type="button" data-character-mark="${id}" aria-pressed="${a.avatarCharacter === id}" onclick="chooseSimpleProfileCharacter('${id}')"><img src="/cinema/avatars/${id}.svg" alt=""><b>${friendlyLook(id)}</b></button>`,
+      )
+      .join('') +
+    '</div>';
+  const quickControls = document.createElement('section');
+  quickControls.className = 'profile-quick-controls';
+  quickControls.innerHTML =
+    '<div class="profile-quick-heading"><div><h3>Make it yours</h3><p>Small details that change the way your profile feels.</p></div><span>LIVE</span></div>' +
+    quickLookGroups.map((group) => quickLookGroup(group, a)).join('');
   const about = document.createElement('details');
   about.className = 'simple-profile-extra';
   about.innerHTML =
@@ -216,7 +276,7 @@ openProfileCustomizer = function (keepDraft = false) {
   media.remove();
   const content = document.createElement('div');
   content.className = 'simple-profile-content';
-  content.append(preview, basics, looks, about, more);
+  content.append(preview, basics, identity, looks, quickControls, about, more);
   form.prepend(content);
   const footer = document.createElement('div');
   footer.className = 'profile-designer-footer';
@@ -251,17 +311,46 @@ function chooseSimpleProfileAccent(id) {
   readProfileDraft();
   profileDraft.appearance.accent = id;
   dialog.querySelector('#profileAccent').value = id;
+  syncProfilePresetState();
   updateProfilePreview(true);
 }
 function chooseSimpleProfileCharacter(id) {
-  if (!profileCharacters.includes(id)) return;
+  if (id !== 'follow' && !profileCharacters.includes(id)) return;
   readProfileDraft();
   profileDraft.appearance.avatarType = 'character';
   profileDraft.appearance.avatarCharacter = id;
   dialog.querySelector('#profileAvatarType').value = 'character';
   dialog.querySelector('#profileAvatarCharacter').value = id;
-  dialog.querySelector('.simple-character-picker').open = false;
+  for (const button of dialog.querySelectorAll('[data-character-mark]'))
+    button.setAttribute('aria-pressed', String(button.dataset.characterMark === id));
   updateProfilePreview(true);
+}
+function chooseQuickProfileLook(key, value) {
+  const allowed =
+    lookDefinition.enums[key] || (key === 'coverStyle' ? ['aurora', 'grid', 'noir'] : []);
+  if (!allowed.includes(value)) return;
+  readProfileDraft();
+  profileDraft.appearance[key] = value;
+  syncProfileLookFields();
+  syncProfilePresetState();
+  updateProfilePreview(true);
+}
+function syncProfilePresetState() {
+  const a = profileDraft?.appearance;
+  if (!a) return;
+  for (const button of dialog.querySelectorAll('.look-preset')) {
+    const id = [...button.classList].find((name) => name.startsWith('preset-'))?.slice(7),
+      preset = id && lookPresets[id];
+    button.setAttribute(
+      'aria-pressed',
+      String(
+        !!preset &&
+          a.accent === preset.accent &&
+          a.coverStyle === preset.coverStyle &&
+          a.typography === preset.typography,
+      ),
+    );
+  }
 }
 function syncProfileLookFields() {
   const a = profileDraft.appearance,
@@ -273,6 +362,13 @@ function syncProfileLookFields() {
     ['profileCoverStyle', 'coverStyle'],
   ])
     form.querySelector('#' + id).value = a[key];
+  for (const button of form.querySelectorAll('[data-quick-look-key]'))
+    button.setAttribute(
+      'aria-pressed',
+      String(button.dataset.quickLookValue === a[button.dataset.quickLookKey]),
+    );
+  for (const button of form.querySelectorAll('[data-character-mark]'))
+    button.setAttribute('aria-pressed', String(button.dataset.characterMark === a.avatarCharacter));
 }
 function chooseProfileLook(id) {
   if (!lookPresets[id]) return;
@@ -283,6 +379,7 @@ function chooseProfileLook(id) {
   updateProfilePreview(true);
   for (const b of dialog.querySelectorAll('.look-preset'))
     b.setAttribute('aria-pressed', String(b.classList.contains('preset-' + id)));
+  syncProfileLookFields();
 }
 function resetProfileLook() {
   readProfileDraft();
